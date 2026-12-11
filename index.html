@@ -23,9 +23,86 @@
     .banner-masjid {
       background: linear-gradient(105deg, #162a3a 0%, #243b4d 48%, #5b3822 100%);
     }
+
+    @keyframes nyalaApi {
+      0%, 100% {
+        transform: scale(1) translateY(0);
+        opacity: 0.95;
+      }
+      50% {
+        transform: scale(1.08, 0.94) translateY(-1.5px);
+        opacity: 1;
+      }
+    }
+
+    @keyframes cahayaObor {
+      0%, 100% {
+        opacity: 0.42;
+        transform: scale(0.96);
+      }
+      50% {
+        opacity: 0.68;
+        transform: scale(1.06);
+      }
+    }
+
+    .api-obor {
+      transform-origin: 50% 78%;
+      animation: nyalaApi 1.8s ease-in-out infinite;
+    }
+
+    .cahaya-obor {
+      transform-origin: 50% 35%;
+      animation: cahayaObor 2.4s ease-in-out infinite;
+    }
   </style>
 </head>
-<body class="bg-islami-krem text-stone-800 font-sans min-h-screen pb-12">
+<body class="bg-islami-krem text-stone-800 font-sans min-h-screen pb-12 overflow-x-hidden">
+
+  <!-- ================= LAMPU OBOR RAMADHAN KIRI & KANAN ================= -->
+  <aside aria-hidden="true" class="hidden xl:flex fixed left-4 top-48 z-20 pointer-events-none flex-col items-center select-none">
+    <svg width="78" height="270" viewBox="0 0 78 270" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Cahaya Hangat Obor -->
+      <circle cx="39" cy="42" r="34" fill="#f59e0b" class="cahaya-obor"/>
+      <!-- Nyala Api -->
+      <g class="api-obor">
+        <path d="M39 14C46 25 51 33 48 43C46 49 42 52 39 52C35 52 31 48 30 42C29 34 34 24 39 14Z" fill="#f97316"/>
+        <path d="M39 24C43 31 45 36 43 42C42 46 40 48 39 48C37 48 35 45 35 41C35 36 37 30 39 24Z" fill="#fde047"/>
+      </g>
+      <!-- Mangku & Batang Obor -->
+      <path d="M25 52H53L48 68H30L25 52Z" fill="#78350f" stroke="#451a03" stroke-width="1.5"/>
+      <path d="M23 51H55V55H23V51Z" fill="#b45309"/>
+      <rect x="35" y="68" width="8" height="175" rx="3" fill="#6b4423" stroke="#3f2510" stroke-width="1.5"/>
+      <!-- Aksen Lilitan Tali -->
+      <line x1="35" y1="88" x2="43" y2="93" stroke="#d97706" stroke-width="2"/>
+      <line x1="35" y1="145" x2="43" y2="150" stroke="#d97706" stroke-width="2"/>
+      <line x1="35" y1="205" x2="43" y2="210" stroke="#d97706" stroke-width="2"/>
+      <!-- Tatakan Bawah -->
+      <path d="M26 243H52L56 253H22L26 243Z" fill="#5c3a1e" stroke="#3f2510" stroke-width="1.5"/>
+    </svg>
+  </aside>
+
+  <aside aria-hidden="true" class="hidden xl:flex fixed right-4 top-48 z-20 pointer-events-none flex-col items-center select-none">
+    <svg width="78" height="270" viewBox="0 0 78 270" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Cahaya Hangat Obor -->
+      <circle cx="39" cy="42" r="34" fill="#f59e0b" class="cahaya-obor"/>
+      <!-- Nyala Api -->
+      <g class="api-obor">
+        <path d="M39 14C46 25 51 33 48 43C46 49 42 52 39 52C35 52 31 48 30 42C29 34 34 24 39 14Z" fill="#f97316"/>
+        <path d="M39 24C43 31 45 36 43 42C42 46 40 48 39 48C37 48 35 45 35 41C35 36 37 30 39 24Z" fill="#fde047"/>
+      </g>
+      <!-- Mangku & Batang Obor -->
+      <path d="M25 52H53L48 68H30L25 52Z" fill="#78350f" stroke="#451a03" stroke-width="1.5"/>
+      <path d="M23 51H55V55H23V51Z" fill="#b45309"/>
+      <rect x="35" y="68" width="8" height="175" rx="3" fill="#6b4423" stroke="#3f2510" stroke-width="1.5"/>
+      <!-- Aksen Lilitan Tali -->
+      <line x1="35" y1="88" x2="43" y2="93" stroke="#d97706" stroke-width="2"/>
+      <line x1="35" y1="145" x2="43" y2="150" stroke="#d97706" stroke-width="2"/>
+      <line x1="35" y1="205" x2="43" y2="210" stroke="#d97706" stroke-width="2"/>
+      <!-- Tatakan Bawah -->
+      <path d="M26 243H52L56 253H22L26 243Z" fill="#5c3a1e" stroke="#3f2510" stroke-width="1.5"/>
+    </svg>
+  </aside>
 
   <!-- ================= HALAMAN LOGIN PIN PENGAJAR ================= -->
   <div id="halamanPin" class="fixed inset-0 bg-islami-krem flex items-center justify-center p-4 z-50">
@@ -53,7 +130,7 @@
   </div>
 
   <!-- ================= HALAMAN UTAMA APLIKASI ================= -->
-  <div id="aplikasiUtama" class="hidden">
+  <div id="aplikasiUtama" class="hidden relative z-10">
 
     <!-- Banner Atas dengan Siluet Masjid & Bulan Sabit -->
     <header class="banner-masjid text-white relative overflow-hidden shadow-md border-b border-amber-200/30">
@@ -145,7 +222,7 @@
               <span>📝</span>
               <span>Catatan Halaqah (Opsional)</span>
             </span>
-            <span id="teksToggleCatatan" class="text-xs font-medium text-stone-500">Buka / Tutup</span>
+            <span class="text-xs font-medium text-stone-500">Buka / Tutup</span>
           </button>
           <div id="isiCatatanGrup" class="hidden px-4 pb-3.5 pt-1 border-t border-amber-700/15">
             <textarea id="teksCatatanGrup" rows="2" oninput="simpanCatatanGrup()"
@@ -196,17 +273,17 @@
 
     // ================= 3. DATA SANTRI =================
     const defaultSantri = [
-      { id: 1, nama: "Ahmad Fauzan", grupId: "grup-ridwan", lencana: "" },
-      { id: 2, nama: "Muhammad Zaidan", grupId: "grup-ridwan", lencana: "" },
-      { id: 3, nama: "Mu'adz bin Jabal", grupId: "grup-ridwan", lencana: "" },
-      { id: 4, nama: "Salman Al-Farisi", grupId: "grup-haris", lencana: "" },
-      { id: 5, nama: "Bilal Ramadhan", grupId: "grup-haris", lencana: "" },
-      { id: 6, nama: "Abdullah Azzam", grupId: "grup-haris", lencana: "" },
-      { id: 7, nama: "Fatimah Az-Zahra", grupId: "grup-aisyah", lencana: "" },
-      { id: 8, nama: "Khadijah Humaira", grupId: "grup-aisyah", lencana: "" },
-      { id: 9, nama: "Maryam Salsabila", grupId: "grup-aisyah", lencana: "" },
-      { id: 10, nama: "Umar Al-Khattab", grupId: "grup-faruq", lencana: "" },
-      { id: 11, nama: "Zaid bin Tsabit", grupId: "grup-faruq", lencana: "" }
+      { id: 1, nama: "Ahmad Fauzan", grupId: "grup-ridwan" },
+      { id: 2, nama: "Muhammad Zaidan", grupId: "grup-ridwan" },
+      { id: 3, nama: "Mu'adz bin Jabal", grupId: "grup-ridwan" },
+      { id: 4, nama: "Salman Al-Farisi", grupId: "grup-haris" },
+      { id: 5, nama: "Bilal Ramadhan", grupId: "grup-haris" },
+      { id: 6, nama: "Abdullah Azzam", grupId: "grup-haris" },
+      { id: 7, nama: "Fatimah Az-Zahra", grupId: "grup-aisyah" },
+      { id: 8, nama: "Khadijah Humaira", grupId: "grup-aisyah" },
+      { id: 9, nama: "Maryam Salsabila", grupId: "grup-aisyah" },
+      { id: 10, nama: "Umar Al-Khattab", grupId: "grup-faruq" },
+      { id: 11, nama: "Zaid bin Tsabit", grupId: "grup-faruq" }
     ];
 
     const tanggalHariIniISO = new Date().toISOString().split('T')[0];
