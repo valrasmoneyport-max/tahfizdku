@@ -62,11 +62,28 @@
 </head>
 <body class="bg-islami-krem text-stone-800 font-sans min-h-screen pb-12 overflow-x-hidden">
 
-  <!-- ================= NOTIFIKASI MUNCUL SAAT SIMPAN ================= -->
-  <div id="toastSimpan"
-       class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-emerald-800 text-amber-50 border border-amber-200/40 px-5 py-3 rounded-2xl shadow-xl text-center">
-    <p class="text-base sm:text-lg font-serif font-bold tracking-wide">Allah razı olsun</p>
-    <p class="text-[11px] text-emerald-100 mt-0.5">Data setoran berhasil disimpan</p>
+  <!-- ================= POP-UP TENGAH SAAT SIMPAN ================= -->
+  <div id="modalAllahRaziOlsun"
+       onclick="tutupModalSimpan()"
+       class="fixed inset-0 bg-black/55 backdrop-blur-[1px] hidden items-center justify-center p-4 z-50">
+    <div onclick="event.stopPropagation()"
+         class="bg-[#fffdf9] border-2 border-amber-700/55 rounded-2xl max-w-sm w-full px-6 py-7 shadow-2xl text-center space-y-3">
+      <div class="flex items-center justify-center gap-3 text-xl sm:text-2xl leading-none">
+        <span>🌷</span>
+        <span>🪷</span>
+        <span>🌹</span>
+        <span>🌺</span>
+      </div>
+      <div class="text-4xl leading-none pt-1">🤲</div>
+      <h3 class="text-2xl font-serif font-bold text-stone-900 tracking-wide">Allah razı olsun</h3>
+      <p class="text-xs text-stone-500">Data setoran berhasil disimpan</p>
+      <div class="pt-2">
+        <button type="button" onclick="tutupModalSimpan()"
+                class="px-5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold shadow-sm transition">
+          Tutup
+        </button>
+      </div>
+    </div>
   </div>
 
   <!-- ================= LAMPU LENTERA / FANUS GANTUNG RAMADHAN KIRI & KANAN ================= -->
@@ -348,7 +365,7 @@
             <span class="text-xs font-medium text-stone-500">Buka / Tutup</span>
           </button>
           <div id="isiCatatanGrup" class="hidden px-4 pb-3.5 pt-1 border-t border-amber-700/15">
-            <textarea id="teksCatatanGrup" rows="2" oninput="simpanCatatanGrup()"
+            <textarea id="teksCatatanGrup" rows="2" oninput="simpanCatatanGrup(); perbaruiPratinjauWA();"
                       placeholder="Tulis catatan harian halaqah di sini..."
                       class="w-full text-xs sm:text-sm p-2.5 rounded-lg bg-white border border-amber-900/20 text-stone-700 focus:outline-none focus:ring-2 focus:ring-emerald-700"></textarea>
           </div>
@@ -383,7 +400,15 @@
             <span>Bagikan ke WhatsApp</span>
           </button>
         </div>
-        <p id="pesanSimpanBawah" class="text-sm font-serif font-bold text-emerald-800 text-center hidden"></p>
+
+        <!-- Kotak Pratinjau WhatsApp di Bagian Bawah -->
+        <div class="rounded-xl bg-[#f3ede0] border border-amber-900/20 p-3.5 space-y-2">
+          <p class="text-xs font-semibold text-stone-600 flex items-center gap-1.5">
+            <span>📋</span>
+            <span>Pratinjau Pesan WhatsApp</span>
+          </p>
+          <pre id="pratinjauWA" class="text-xs text-stone-700 whitespace-pre-wrap font-sans leading-relaxed"></pre>
+        </div>
 
       </section>
 
@@ -466,26 +491,32 @@
       localStorage.setItem('catatan_grup_' + tanggalAktifISO, JSON.stringify(catatanHariIni));
     }
 
-    function tampilkanUcapanSimpan() {
-      const toast = document.getElementById('toastSimpan');
-      const label = document.getElementById('pesanSimpanBawah');
-
-      label.innerText = 'Allah razı olsun';
-      label.classList.remove('hidden');
-
-      toast.classList.remove('hidden');
+    function tampilkanModalSimpan() {
+      const modal = document.getElementById('modalAllahRaziOlsun');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
 
       if (timerToast) clearTimeout(timerToast);
       timerToast = setTimeout(() => {
-        toast.classList.add('hidden');
-        label.classList.add('hidden');
-      }, 3200);
+        tutupModalSimpan();
+      }, 2800);
+    }
+
+    function tutupModalSimpan() {
+      if (timerToast) {
+        clearTimeout(timerToast);
+        timerToast = null;
+      }
+      const modal = document.getElementById('modalAllahRaziOlsun');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
     }
 
     function simpanDataGrup() {
       simpanCatatanGrup();
       simpanDataTanggal();
-      tampilkanUcapanSimpan();
+      perbaruiPratinjauWA();
+      tampilkanModalSimpan();
     }
 
     function gantiTanggalGrup() {
@@ -582,7 +613,6 @@
       grupAktif = idGrup;
       filterAktif = 'semua';
       document.getElementById('cariSantri').value = '';
-      document.getElementById('pesanSimpanBawah').classList.add('hidden');
       setFilter('semua');
 
       const grupObj = DAFTAR_GRUP.find(g => g.id === idGrup);
@@ -739,6 +769,13 @@
       };
     }
 
+    function perbaruiPratinjauWA() {
+      const el = document.getElementById('pratinjauWA');
+      if (el) {
+        el.textContent = buatTeksRekapWA().trim();
+      }
+    }
+
     function renderSantri() {
       const keyword = document.getElementById('cariSantri').value.toLowerCase();
       const container = document.getElementById('daftarSantri');
@@ -770,6 +807,7 @@
 
       if (daftarTampil.length === 0) {
         container.innerHTML = `<div class="text-center py-8 text-sm text-stone-500 bg-[#fffdf9] rounded-xl border border-amber-900/15">Tidak ada data santri pada filter ini.</div>`;
+        perbaruiPratinjauWA();
         return;
       }
 
@@ -827,6 +865,8 @@
         `;
         container.appendChild(card);
       });
+
+      perbaruiPratinjauWA();
     }
 
     function buatTeksRekapWA() {
@@ -866,6 +906,7 @@
 
     function bagikanKeWhatsApp() {
       simpanDataTanggal();
+      perbaruiPratinjauWA();
       const teks = buatTeksRekapWA();
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(teks).catch(() => {});
