@@ -16,7 +16,7 @@
       </div>
       <div>
         <h1 class="text-xl font-bold text-slate-800">Akses Khusus Pengajar</h1>
-        <p class="text-xs text-slate-500 mt-1">Masukkan PIN Pengajar untuk membuka data & input setoran santri.</p>
+        <p class="text-xs text-slate-500 mt-1">Masukkan PIN Pengajar untuk membuka data & status santri.</p>
       </div>
 
       <form onsubmit="cekPin(event)" class="space-y-4">
@@ -67,11 +67,11 @@
       <!-- Ringkasan Statistik Hari Ini -->
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center">
         <div class="bg-white p-3 rounded-xl shadow-sm border border-slate-200">
-          <p class="text-xs text-slate-500">verdi (Setor)</p>
+          <p class="text-xs text-slate-500">verdi</p>
           <p id="statVerdi" class="text-2xl font-bold text-emerald-700">0</p>
         </div>
         <div class="bg-rose-50 p-3 rounded-xl shadow-sm border border-rose-200">
-          <p class="text-xs text-rose-700">vermedi (Belum)</p>
+          <p class="text-xs text-rose-700">vermedi</p>
           <p id="statVermedi" class="text-2xl font-bold text-rose-700">0</p>
         </div>
         <div class="bg-amber-50 p-3 rounded-xl shadow-sm border border-amber-200">
@@ -79,7 +79,7 @@
           <p id="statIzin" class="text-2xl font-bold text-amber-700">0</p>
         </div>
         <div class="bg-sky-50 p-3 rounded-xl shadow-sm border border-sky-200">
-          <p class="text-xs text-sky-700">hasta (Sakit)</p>
+          <p class="text-xs text-sky-700">hasta</p>
           <p id="statHasta" class="text-2xl font-bold text-sky-700">0</p>
         </div>
       </div>
@@ -104,54 +104,6 @@
     </main>
   </div>
 
-  <!-- ================= MODAL INPUT SETORAN (VERDI) ================= -->
-  <div id="modalSetoran" class="fixed inset-0 bg-black/50 hidden items-center justify-center p-4 z-50">
-    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-xl space-y-4">
-      <div class="flex justify-between items-center border-b pb-3">
-        <h2 class="font-bold text-lg text-slate-800">Setoran (verdi): <span id="namaSantriModal" class="text-emerald-700"></span></h2>
-        <button onclick="tutupModal()" class="text-slate-400 hover:text-slate-600 text-xl">&times;</button>
-      </div>
-
-      <form id="formSetoran" onsubmit="simpanSetoran(event)" class="space-y-3 text-sm">
-        <input type="hidden" id="idSantriInput">
-        
-        <div>
-          <label class="block font-medium text-slate-700 mb-1">Jenis Setoran</label>
-          <select id="jenisSetoran" class="w-full p-2.5 border border-slate-300 rounded-lg bg-white">
-            <option value="Ziyadah">Ziyadah (Hafalan Baru)</option>
-            <option value="Murajaah">Murajaah (Mengulang)</option>
-            <option value="Tilawah">Tilawah / Bin-Nadzar</option>
-          </select>
-        </div>
-
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block font-medium text-slate-700 mb-1">Surah / Juz</label>
-            <input type="text" id="surahInput" required placeholder="Misal: Al-Mulk" class="w-full p-2.5 border border-slate-300 rounded-lg">
-          </div>
-          <div>
-            <label class="block font-medium text-slate-700 mb-1">Ayat / Halaman</label>
-            <input type="text" id="ayatInput" required placeholder="Misal: 1 - 15" class="w-full p-2.5 border border-slate-300 rounded-lg">
-          </div>
-        </div>
-
-        <div>
-          <label class="block font-medium text-slate-700 mb-1">Penilaian / Catatan Pengajar</label>
-          <select id="nilaiInput" class="w-full p-2.5 border border-slate-300 rounded-lg bg-white">
-            <option value="Lancar (Mumtaz)">Lancar (Mumtaz)</option>
-            <option value="Cukup Lancar (Jayyid)">Cukup Lancar (Jayyid)</option>
-            <option value="Perlu Diulang">Perlu Diulang Besok</option>
-          </select>
-        </div>
-
-        <div class="pt-2 flex gap-2">
-          <button type="button" onclick="tutupModal()" class="flex-1 py-2.5 bg-slate-100 text-slate-700 rounded-lg font-medium">Batal</button>
-          <button type="submit" class="flex-1 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg font-medium">Simpan (verdi)</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
   <script>
     // ================= 1. PENGATURAN PIN PENGAJAR =================
     const DAFTAR_PIN = {
@@ -163,17 +115,17 @@
 
     // ================= 2. DATA SANTRI =================
     const defaultSantri = [
-      { id: 1, nama: "Ahmad Fauzan", halaqah: "Halaqah Ustadz Ridwan", terakhir: "QS. Al-Mulk: 1-10" },
-      { id: 2, nama: "Muhammad Zaidan", halaqah: "Halaqah Ustadz Ridwan", terakhir: "QS. Al-Qalam: 1-15" },
-      { id: 3, nama: "Mu'adz bin Jabal", halaqah: "Halaqah Ustadz Ridwan", terakhir: "QS. An-Naba: 1-40" },
-      { id: 4, nama: "Salman Al-Farisi", halaqah: "Halaqah Ustadz Haris", terakhir: "QS. Yasin: 1-20" },
-      { id: 5, nama: "Bilal Ramadhan", halaqah: "Halaqah Ustadz Haris", terakhir: "QS. Ar-Rahman: 1-30" },
-      { id: 6, nama: "Fatimah Az-Zahra", halaqah: "Halaqah Ustadzah Aisyah", terakhir: "QS. Al-Waqi'ah: 1-25" },
-      { id: 7, nama: "Khadijah Humaira", halaqah: "Halaqah Ustadzah Aisyah", terakhir: "QS. Al-Kahfi: 1-15" }
+      { id: 1, nama: "Ahmad Fauzan", halaqah: "Halaqah Ustadz Ridwan" },
+      { id: 2, nama: "Muhammad Zaidan", halaqah: "Halaqah Ustadz Ridwan" },
+      { id: 3, nama: "Mu'adz bin Jabal", halaqah: "Halaqah Ustadz Ridwan" },
+      { id: 4, nama: "Salman Al-Farisi", halaqah: "Halaqah Ustadz Haris" },
+      { id: 5, nama: "Bilal Ramadhan", halaqah: "Halaqah Ustadz Haris" },
+      { id: 6, nama: "Fatimah Az-Zahra", halaqah: "Halaqah Ustadzah Aisyah" },
+      { id: 7, nama: "Khadijah Humaira", halaqah: "Halaqah Ustadzah Aisyah" }
     ];
 
     const keyTanggal = new Date().toISOString().split('T')[0];
-    // Status default tiap santri hari ini: 'verdi' | 'vermedi' | 'izin' | 'hasta'
+    // Status tiap santri hari ini: 'verdi' | 'vermedi' | 'izin' | 'hasta'
     let dataHariIni = JSON.parse(localStorage.getItem('status_santri_' + keyTanggal)) || {};
     let filterAktif = 'semua';
     let pengajarAktif = null;
@@ -242,67 +194,12 @@
     }
 
     // ================= 4. AKSI TOMBOL: VERDI, VERMEDI, IZIN, HASTA =================
-    function setVermedi(id) {
+    function setStatus(id, statusBaru) {
       dataHariIni[id] = {
-        status: 'vermedi',
+        status: statusBaru,
         pencatat: pengajarAktif ? pengajarAktif.nama : 'Pengajar'
       };
       simpanLocal();
-      renderSantri();
-    }
-
-    function setIzin(id) {
-      const catatan = prompt("Catatan izin (opsional, misal: keperluan keluarga / acara):", dataHariIni[id]?.catatan || "");
-      if (catatan === null) return;
-      dataHariIni[id] = {
-        status: 'izin',
-        catatan: catatan.trim(),
-        pencatat: pengajarAktif ? pengajarAktif.nama : 'Pengajar'
-      };
-      simpanLocal();
-      renderSantri();
-    }
-
-    function setHasta(id) {
-      const catatan = prompt("Keterangan sakit / hasta (opsional, misal: demam / pusing):", dataHariIni[id]?.catatan || "");
-      if (catatan === null) return;
-      dataHariIni[id] = {
-        status: 'hasta',
-        catatan: catatan.trim(),
-        pencatat: pengajarAktif ? pengajarAktif.nama : 'Pengajar'
-      };
-      simpanLocal();
-      renderSantri();
-    }
-
-    function bukaModal(id) {
-      const santri = defaultSantri.find(s => s.id === id);
-      if (!santri) return;
-      document.getElementById('idSantriInput').value = santri.id;
-      document.getElementById('namaSantriModal').innerText = santri.nama;
-      document.getElementById('formSetoran').reset();
-      document.getElementById('modalSetoran').classList.remove('hidden');
-      document.getElementById('modalSetoran').classList.add('flex');
-    }
-
-    function tutupModal() {
-      document.getElementById('modalSetoran').classList.add('hidden');
-      document.getElementById('modalSetoran').classList.remove('flex');
-    }
-
-    function simpanSetoran(e) {
-      e.preventDefault();
-      const id = document.getElementById('idSantriInput').value;
-      dataHariIni[id] = {
-        status: 'verdi',
-        jenis: document.getElementById('jenisSetoran').value,
-        surah: document.getElementById('surahInput').value.trim(),
-        ayat: document.getElementById('ayatInput').value.trim(),
-        nilai: document.getElementById('nilaiInput').value,
-        pencatat: pengajarAktif ? pengajarAktif.nama : 'Pengajar'
-      };
-      simpanLocal();
-      tutupModal();
       renderSantri();
     }
 
@@ -381,16 +278,6 @@
       daftarTampil.forEach(santri => {
         const rec = dataHariIni[santri.id] || {};
         const status = getStatusSantri(santri.id);
-
-        let detailKeterangan = `<p class="text-xs text-slate-400">Setoran terakhir: ${santri.terakhir}</p>`;
-        if (status === 'verdi') {
-          detailKeterangan = `<p class="text-xs text-emerald-700 font-medium mt-1">📖 [${rec.jenis}] ${rec.surah}: ${rec.ayat} • ${rec.nilai} <span class="text-slate-400 font-normal">(${rec.pencatat || ''})</span></p>`;
-        } else if (status === 'izin') {
-          detailKeterangan = `<p class="text-xs text-amber-800 font-medium mt-1">📝 Izin${rec.catatan ? `: ${rec.catatan}` : ''} <span class="text-slate-400 font-normal">(${rec.pencatat || ''})</span></p>`;
-        } else if (status === 'hasta') {
-          detailKeterangan = `<p class="text-xs text-sky-800 font-medium mt-1">🩺 Hasta / Sakit${rec.catatan ? `: ${rec.catatan}` : ''} <span class="text-slate-400 font-normal">(${rec.pencatat || ''})</span></p>`;
-        }
-
         const aktifBtn = (target) => status === target ? 'ring-2 ring-offset-1 ring-slate-700 font-bold' : 'opacity-90 hover:opacity-100';
 
         const card = document.createElement('div');
@@ -402,21 +289,20 @@
               <h3 class="font-bold text-slate-800">${santri.nama}</h3>
               ${badgeStatus(status)}
             </div>
-            <p class="text-xs text-slate-500">🕌 ${santri.halaqah}</p>
-            ${detailKeterangan}
+            <p class="text-xs text-slate-500">🕌 ${santri.halaqah}${rec.pencatat ? ` • <span class="text-slate-400">${rec.pencatat}</span>` : ''}</p>
           </div>
 
           <div class="flex flex-wrap gap-1.5 shrink-0">
-            <button onclick="bukaModal(${santri.id})" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs px-3 py-1.5 rounded-lg transition ${aktifBtn('verdi')}">
+            <button onclick="setStatus(${santri.id}, 'verdi')" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs px-3 py-1.5 rounded-lg transition ${aktifBtn('verdi')}">
               verdi
             </button>
-            <button onclick="setVermedi(${santri.id})" class="bg-rose-100 hover:bg-rose-200 text-rose-800 text-xs px-3 py-1.5 rounded-lg font-medium transition ${aktifBtn('vermedi')}">
+            <button onclick="setStatus(${santri.id}, 'vermedi')" class="bg-rose-100 hover:bg-rose-200 text-rose-800 text-xs px-3 py-1.5 rounded-lg font-medium transition ${aktifBtn('vermedi')}">
               vermedi
             </button>
-            <button onclick="setIzin(${santri.id})" class="bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs px-3 py-1.5 rounded-lg font-medium transition ${aktifBtn('izin')}">
+            <button onclick="setStatus(${santri.id}, 'izin')" class="bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs px-3 py-1.5 rounded-lg font-medium transition ${aktifBtn('izin')}">
               izin
             </button>
-            <button onclick="setHasta(${santri.id})" class="bg-sky-100 hover:bg-sky-200 text-sky-900 text-xs px-3 py-1.5 rounded-lg font-medium transition ${aktifBtn('hasta')}">
+            <button onclick="setStatus(${santri.id}, 'hasta')" class="bg-sky-100 hover:bg-sky-200 text-sky-900 text-xs px-3 py-1.5 rounded-lg font-medium transition ${aktifBtn('hasta')}">
               hasta
             </button>
           </div>
@@ -435,30 +321,22 @@
       const kelompok = { verdi: [], vermedi: [], izin: [], hasta: [] };
       daftarRekap.forEach(s => {
         const st = getStatusSantri(s.id);
-        kelompok[st].push({ santri: s, rec: dataHariIni[s.id] || {} });
+        kelompok[st].push(s);
       });
 
       let teks = `*REKAP SETORAN AL-QUR'AN*\n🕌 *${labelHalaqah}*\n📅 ${tgl}\n\n`;
 
-      teks += `*✅ verdi (Sudah Setor):*\n`;
-      teks += kelompok.verdi.length
-        ? kelompok.verdi.map(({ santri, rec }) => `- ${santri.nama} (${rec.surah}: ${rec.ayat} - ${rec.nilai})`).join('\n') + '\n'
-        : `-(Kosong)-\n`;
+      teks += `*✅ verdi:*\n`;
+      teks += kelompok.verdi.length ? kelompok.verdi.map(s => `- ${s.nama}`).join('\n') + '\n' : `-(Kosong)-\n`;
 
-      teks += `\n*⏳ vermedi (Belum Setor):*\n`;
-      teks += kelompok.vermedi.length
-        ? kelompok.vermedi.map(({ santri }) => `- ${santri.nama}`).join('\n') + '\n'
-        : `-(Kosong)-\n`;
+      teks += `\n*⏳ vermedi:*\n`;
+      teks += kelompok.vermedi.length ? kelompok.vermedi.map(s => `- ${s.nama}`).join('\n') + '\n' : `-(Kosong)-\n`;
 
       teks += `\n*📝 izin:*\n`;
-      teks += kelompok.izin.length
-        ? kelompok.izin.map(({ santri, rec }) => `- ${santri.nama}${rec.catatan ? ` (${rec.catatan})` : ''}`).join('\n') + '\n'
-        : `-(Kosong)-\n`;
+      teks += kelompok.izin.length ? kelompok.izin.map(s => `- ${s.nama}`).join('\n') + '\n' : `-(Kosong)-\n`;
 
-      teks += `\n*🩺 hasta (Sakit):*\n`;
-      teks += kelompok.hasta.length
-        ? kelompok.hasta.map(({ santri, rec }) => `- ${santri.nama}${rec.catatan ? ` (${rec.catatan})` : ''}`).join('\n') + '\n'
-        : `-(Kosong)-\n`;
+      teks += `\n*🩺 hasta:*\n`;
+      teks += kelompok.hasta.length ? kelompok.hasta.map(s => `- ${s.nama}`).join('\n') + '\n' : `-(Kosong)-\n`;
 
       navigator.clipboard.writeText(teks);
       alert(`Rekap untuk "${labelHalaqah}" berhasil disalin! Siap ditempel ke WhatsApp.`);
