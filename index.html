@@ -24,6 +24,10 @@
       background: linear-gradient(95deg, #1b3144 0%, #233f57 42%, #3a424d 72%, #6e3e22 100%);
     }
 
+    .bilah-ders {
+      background: linear-gradient(90deg, #123c4a 0%, #165564 100%);
+    }
+
     @keyframes ayunLenteraKiri {
       0%, 100% { transform: rotate(-2.2deg); }
       50% { transform: rotate(2.2deg); }
@@ -107,7 +111,7 @@
       </div>
       <div>
         <h1 class="text-xl font-bold text-stone-800">Akses Khusus Pengajar</h1>
-        <p class="text-xs text-stone-500 mt-1">Masukkan PIN Pengajar untuk membuka grup & status setoran santri.</p>
+        <p class="text-xs text-stone-500 mt-1">Masukkan PIN Pengajar untuk membuka menu & status setoran santri.</p>
       </div>
 
       <form onsubmit="cekPin(event)" class="space-y-4">
@@ -118,7 +122,7 @@
           <p id="pesanErrorPin" class="text-xs text-rose-600 font-medium mt-2 hidden">❌ PIN tidak terdaftar. Silakan coba lagi.</p>
         </div>
         <button type="submit" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-semibold py-3 rounded-xl shadow-md transition">
-          Buka Halaman Setoran
+          Buka Halaman Utama
         </button>
       </form>
     </div>
@@ -189,18 +193,112 @@
 
     <main class="max-w-4xl mx-auto p-4 sm:p-5 space-y-4">
 
-      <!-- ================= TAMPILAN 1: PILIH GRUP / HALAQAH ================= -->
-      <section id="tampilanGrup" class="kartu-krem rounded-2xl p-4 sm:p-6 shadow-md border border-amber-900/15 space-y-5">
+      <!-- ================= HALAMAN BERANDA (SEPERTI REFERENSI) ================= -->
+      <section id="halamanBeranda" class="space-y-4">
+
+        <!-- Kotak Kutipan / Hadis Harian -->
+        <div class="kartu-krem rounded-2xl p-4 sm:p-5 shadow-sm border border-amber-900/15 text-center space-y-2">
+          <p class="text-[11px] font-bold tracking-widest uppercase text-amber-800">
+            ✦ Hadis Pilihan Halaqah ✦
+          </p>
+          <p dir="rtl" class="text-2xl sm:text-3xl font-serif text-stone-900 leading-relaxed">
+            إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى
+          </p>
+          <p class="text-xs text-stone-500 italic">
+            "Sesungguhnya setiap amalan tergantung pada niatnya."
+          </p>
+        </div>
+
+        <!-- Bilah Utama "Günlük Ders" (Klik untuk Memunculkan Grup-Grup) -->
+        <div class="kartu-krem rounded-2xl p-2 shadow-sm border border-amber-900/15">
+          <button type="button" onclick="bukaMenuGunlukDers()"
+                  class="w-full bilah-ders hover:brightness-105 text-white rounded-xl px-4 py-3.5 flex items-center justify-between gap-3 transition shadow">
+            <div class="text-left">
+              <div class="flex items-center gap-2">
+                <h2 class="text-lg sm:text-xl font-bold tracking-wide">Günlük Ders</h2>
+                <span class="text-[11px] bg-white/15 px-2 py-0.5 rounded-full text-amber-100">Klik buka grup</span>
+              </div>
+              <p class="text-xs text-cyan-100/90 mt-0.5">Daftar Grup Halaqah & Setoran Harian</p>
+            </div>
+            <div class="w-11 h-11 rounded-xl bg-amber-100/95 text-stone-800 flex items-center justify-center text-xl shadow shrink-0">
+              📖
+            </div>
+          </button>
+
+          <!-- Tab Hari Ini / Pekan Ini & Perbarui -->
+          <div class="mt-2.5 grid grid-cols-12 gap-2 text-xs font-semibold">
+            <button type="button" onclick="setPeriodeRekap('hari')" id="tabHariIni"
+                    class="col-span-5 py-2.5 rounded-xl bg-emerald-800 text-white shadow-sm transition">
+              Hari Ini
+            </button>
+            <button type="button" onclick="setPeriodeRekap('pekan')" id="tabPekanIni"
+                    class="col-span-5 py-2.5 rounded-xl bg-[#f3ede0] text-stone-700 hover:bg-[#e8dfc9] transition">
+              Pekan Ini
+            </button>
+            <button type="button" onclick="perbaruiTampilanBeranda()"
+                    class="col-span-2 py-2.5 rounded-xl bg-[#fcfaf5] hover:bg-amber-50 text-stone-700 border border-amber-900/20 flex items-center justify-center gap-1 transition"
+                    title="Perbarui">
+              <span>🔄</span>
+              <span class="hidden sm:inline">Perbarui</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Panel Belum Setor (vermedi) Hari Ini -->
+        <div class="kartu-krem rounded-2xl p-4 sm:p-5 shadow-sm border border-rose-300/70 space-y-3">
+          <div class="flex flex-wrap justify-between items-center gap-2">
+            <h3 class="text-sm sm:text-base font-bold text-rose-800 flex items-center gap-1.5">
+              <span>⚠️</span>
+              <span>Belum Setor (vermedi) (<span id="jumlahBelumSetorBeranda">0</span>):</span>
+            </h3>
+            <span id="labelWaktuSinkron" class="text-[11px] text-stone-400"></span>
+          </div>
+
+          <p class="text-[11px] text-stone-500 flex flex-wrap items-center gap-2">
+            <span><strong class="text-rose-700">vermedi</strong> = Belum setor hari ini</span>
+            <span>•</span>
+            <span>Klik nama untuk langsung membuka grupnya</span>
+          </p>
+
+          <div id="daftarChipBelumSetor" class="flex flex-wrap gap-2 pt-1"></div>
+        </div>
+
+        <!-- Menu Tambahan Ringkas di Bagian Bawah -->
+        <div class="kartu-krem rounded-2xl p-3.5 shadow-sm border border-amber-900/15 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center text-xl border border-emerald-200">
+              🕌
+            </div>
+            <div>
+              <h3 class="text-sm sm:text-base font-bold text-stone-800">Rekap & Kehadiran Halaqah</h3>
+              <p class="text-xs text-stone-500">Pantau verdi, vermedi, izin, dan hasta tiap grup</p>
+            </div>
+          </div>
+          <button type="button" onclick="bukaMenuGunlukDers()"
+                  class="text-xs font-semibold px-3 py-2 rounded-lg bg-[#f4efe4] hover:bg-amber-100/70 text-stone-700 border border-amber-900/20 transition">
+            Buka →
+          </button>
+        </div>
+
+      </section>
+
+      <!-- ================= TAMPILAN 1: PILIH GRUP / HALAQAH (MUNCUL SAAT TEKAN GÜNLÜK DERS) ================= -->
+      <section id="tampilanGrup" class="kartu-krem rounded-2xl p-4 sm:p-6 shadow-md border border-amber-900/15 hidden space-y-5">
         <div class="flex flex-wrap justify-between items-center gap-3 pb-3 border-b border-dashed border-amber-900/20">
           <div class="flex items-center gap-2">
             <span class="text-xl">📖</span>
             <h2 class="text-lg sm:text-xl font-bold text-stone-800">
-              Setoran Harian <span class="text-amber-800/40 mx-1">•</span> Pilih Grup
+              Günlük Ders <span class="text-amber-800/40 mx-1">•</span> Pilih Grup
             </h2>
           </div>
-          <button onclick="bukaDaftarSantri('semua')" class="text-xs font-semibold px-3.5 py-2 rounded-lg border border-amber-800/30 bg-[#fcfaf5] hover:bg-amber-50 text-stone-700 transition">
-            Lihat Semua Santri
-          </button>
+          <div class="flex gap-2">
+            <button onclick="bukaDaftarSantri('semua')" class="text-xs font-semibold px-3 py-2 rounded-lg border border-amber-800/30 bg-[#fcfaf5] hover:bg-amber-50 text-stone-700 transition">
+              Semua Santri
+            </button>
+            <button onclick="kembaliKeBeranda()" class="text-xs font-semibold px-3 py-2 rounded-lg border border-amber-800/35 bg-[#fffdf9] hover:bg-amber-50 text-stone-800 transition">
+              ← Beranda
+            </button>
+          </div>
         </div>
 
         <div id="gridGrup" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
@@ -215,7 +313,7 @@
             <span id="ikonGrupAktif" class="text-xl">🪷</span>
             <h2 id="judulGrupAktif" class="text-xl sm:text-2xl font-bold text-stone-900"></h2>
           </div>
-          <button onclick="kembaliKeGrup()" class="text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-lg border border-amber-800/35 bg-[#fffdf9] hover:bg-amber-50 text-stone-800 transition">
+          <button onclick="bukaMenuGunlukDers()" class="text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-lg border border-amber-800/35 bg-[#fffdf9] hover:bg-amber-50 text-stone-800 transition">
             ← Grup
           </button>
         </div>
@@ -308,10 +406,12 @@
     let catatanHariIni = muatCatatanTanggal(tanggalAktifISO);
     let grupAktif = null;
     let filterAktif = 'semua';
+    let periodeRekap = 'hari';
     let pengajarAktif = null;
 
     document.getElementById('inputTanggalGrup').value = tanggalAktifISO;
     perbaruiBannerTanggal();
+    perbaruiLabelSinkron();
 
     function formatTanggalID(isoStr) {
       const [y, m, d] = isoStr.split('-').map(Number);
@@ -323,12 +423,18 @@
       document.getElementById('tanggalBanner').innerText = formatTanggalID(tanggalAktifISO);
     }
 
+    function perbaruiLabelSinkron() {
+      const jam = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+      document.getElementById('labelWaktuSinkron').innerText = `Terakhir diperbarui: ${jam}`;
+    }
+
     function muatDataTanggal(tgl) {
       return JSON.parse(localStorage.getItem('status_santri_' + tgl)) || {};
     }
 
     function simpanDataTanggal() {
       localStorage.setItem('status_santri_' + tanggalAktifISO, JSON.stringify(dataHariIni));
+      perbaruiLabelSinkron();
     }
 
     function muatCatatanTanggal(tgl) {
@@ -358,8 +464,7 @@
     }
 
     function toggleCatatanGrup() {
-      const box = document.getElementById('isiCatatanGrup');
-      box.classList.toggle('hidden');
+      document.getElementById('isiCatatanGrup').classList.toggle('hidden');
     }
 
     function muatIsiCatatanGrup() {
@@ -399,11 +504,7 @@
       document.getElementById('aplikasiUtama').classList.remove('hidden');
       document.getElementById('infoLoginPengajar').innerText = `👤 ${akun.nama}`;
 
-      if (akun.defaultGrup) {
-        bukaDaftarSantri(akun.defaultGrup);
-      } else {
-        kembaliKeGrup();
-      }
+      kembaliKeBeranda();
     }
 
     function keluarPin() {
@@ -418,8 +519,18 @@
       masukAplikasi(JSON.parse(sesiTersimpan));
     }
 
-    function kembaliKeGrup() {
+    // ================= NAVIGASI BERANDA <-> GÜN LÜK DERS (GRUP) <-> SANTRI =================
+    function kembaliKeBeranda() {
       grupAktif = null;
+      document.getElementById('tampilanGrup').classList.add('hidden');
+      document.getElementById('tampilanSantri').classList.add('hidden');
+      document.getElementById('halamanBeranda').classList.remove('hidden');
+      renderBeranda();
+    }
+
+    function bukaMenuGunlukDers() {
+      grupAktif = null;
+      document.getElementById('halamanBeranda').classList.add('hidden');
       document.getElementById('tampilanSantri').classList.add('hidden');
       document.getElementById('tampilanGrup').classList.remove('hidden');
       renderGrup();
@@ -437,9 +548,59 @@
       document.getElementById('labelPengajarGrup').innerText = `👤 Pengajar: ${grupObj ? grupObj.pengajar : 'Semua Pengajar'}`;
 
       muatIsiCatatanGrup();
+      document.getElementById('halamanBeranda').classList.add('hidden');
       document.getElementById('tampilanGrup').classList.add('hidden');
       document.getElementById('tampilanSantri').classList.remove('hidden');
       renderSantri();
+    }
+
+    function setPeriodeRekap(tipe) {
+      periodeRekap = tipe;
+      const btnHari = document.getElementById('tabHariIni');
+      const btnPekan = document.getElementById('tabPekanIni');
+      if (tipe === 'hari') {
+        btnHari.className = "col-span-5 py-2.5 rounded-xl bg-emerald-800 text-white shadow-sm transition";
+        btnPekan.className = "col-span-5 py-2.5 rounded-xl bg-[#f3ede0] text-stone-700 hover:bg-[#e8dfc9] transition";
+      } else {
+        btnPekan.className = "col-span-5 py-2.5 rounded-xl bg-emerald-800 text-white shadow-sm transition";
+        btnHari.className = "col-span-5 py-2.5 rounded-xl bg-[#f3ede0] text-stone-700 hover:bg-[#e8dfc9] transition";
+      }
+      renderBeranda();
+    }
+
+    function perbaruiTampilanBeranda() {
+      dataHariIni = muatDataTanggal(tanggalAktifISO);
+      perbaruiLabelSinkron();
+      renderBeranda();
+    }
+
+    function renderBeranda() {
+      const dataHariIniAktual = muatDataTanggal(tanggalHariIniISO);
+      const belumSetor = defaultSantri.filter(s => (dataHariIniAktual[s.id]?.status || 'vermedi') === 'vermedi');
+
+      document.getElementById('jumlahBelumSetorBeranda').innerText = belumSetor.length;
+      const chipContainer = document.getElementById('daftarChipBelumSetor');
+      chipContainer.innerHTML = '';
+
+      if (belumSetor.length === 0) {
+        chipContainer.innerHTML = `<span class="text-xs text-emerald-800 font-medium">Alhamdulillah, semua santri sudah tercatat hari ini.</span>`;
+        return;
+      }
+
+      belumSetor.forEach(s => {
+        const grupObj = DAFTAR_GRUP.find(g => g.id === s.grupId);
+        const namaGrupSingkat = grupObj ? grupObj.nama.replace(/^Halaqah\s+/i, '') : '';
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.onclick = () => bukaDaftarSantri(s.grupId);
+        chip.className = "px-3 py-1.5 rounded-lg bg-[#fffdf9] hover:bg-rose-50/70 border border-rose-300/80 text-xs font-medium text-stone-800 flex items-center gap-1.5 transition shadow-2xs";
+        chip.innerHTML = `
+          <span class="text-rose-600 font-bold">✕</span>
+          <span>${s.nama}</span>
+          ${namaGrupSingkat ? `<span class="text-[11px] text-stone-400">(${namaGrupSingkat})</span>` : ''}
+        `;
+        chipContainer.appendChild(chip);
+      });
     }
 
     function renderGrup() {
