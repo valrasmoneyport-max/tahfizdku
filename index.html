@@ -23,9 +23,81 @@
     .banner-masjid {
       background: linear-gradient(95deg, #1b3144 0%, #233f57 42%, #3a424d 72%, #6e3e22 100%);
     }
+
+    @keyframes ayunLenteraKiri {
+      0%, 100% { transform: rotate(-2.2deg); }
+      50% { transform: rotate(2.2deg); }
+    }
+
+    @keyframes ayunLenteraKanan {
+      0%, 100% { transform: rotate(2.2deg); }
+      50% { transform: rotate(-2.2deg); }
+    }
+
+    @keyframes nyalaLampuFanus {
+      0%, 100% { opacity: 0.78; transform: scale(0.97); }
+      50% { opacity: 1; transform: scale(1.04); }
+    }
+
+    .lentera-kiri {
+      transform-origin: 50% 0%;
+      animation: ayunLenteraKiri 4.2s ease-in-out infinite;
+    }
+
+    .lentera-kanan {
+      transform-origin: 50% 0%;
+      animation: ayunLenteraKanan 4.2s ease-in-out infinite;
+    }
+
+    .cahaya-fanus {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: nyalaLampuFanus 2.6s ease-in-out infinite;
+    }
   </style>
 </head>
 <body class="bg-islami-krem text-stone-800 font-sans min-h-screen pb-12 overflow-x-hidden">
+
+  <!-- ================= LAMPU LENTERA / FANUS GANTUNG RAMADHAN KIRI & KANAN ================= -->
+  <aside aria-hidden="true" class="hidden xl:flex fixed left-5 top-0 z-20 pointer-events-none flex-col items-center select-none lentera-kiri">
+    <svg width="88" height="295" viewBox="0 0 88 295" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="44" y1="0" x2="44" y2="76" stroke="#b45309" stroke-width="2.5" stroke-dasharray="5 3"/>
+      <circle cx="44" cy="79" r="5" stroke="#d97706" stroke-width="2.2" fill="none"/>
+      <ellipse cx="44" cy="175" rx="34" ry="44" fill="#fbbf24" fill-opacity="0.22" class="cahaya-fanus"/>
+      <path d="M24 106C28 91 36 84 44 84C52 84 60 91 64 106H24Z" fill="#d97706" stroke="#78350f" stroke-width="1.5"/>
+      <rect x="20" y="106" width="48" height="6" rx="2.5" fill="#b45309" stroke="#78350f" stroke-width="1.3"/>
+      <path d="M24 112L17 156L25 212H63L71 156L64 112H24Z" fill="#fef3c7" fill-opacity="0.72" stroke="#b45309" stroke-width="1.8"/>
+      <line x1="44" y1="112" x2="44" y2="212" stroke="#b45309" stroke-width="1.5"/>
+      <line x1="21" y1="156" x2="67" y2="156" stroke="#b45309" stroke-width="1.3" stroke-opacity="0.7"/>
+      <path d="M34 130L44 120L54 130M34 182L44 192L54 182" stroke="#d97706" stroke-width="1.3" fill="none"/>
+      <ellipse cx="44" cy="160" rx="11" ry="18" fill="#fde047" class="cahaya-fanus"/>
+      <circle cx="44" cy="160" r="6" fill="#fffbeb"/>
+      <rect x="22" y="212" width="44" height="6" rx="2.5" fill="#b45309" stroke="#78350f" stroke-width="1.3"/>
+      <path d="M27 218H61L52 229H36L27 218Z" fill="#d97706" stroke="#78350f" stroke-width="1.4"/>
+      <line x1="44" y1="229" x2="44" y2="245" stroke="#b45309" stroke-width="2"/>
+      <path d="M39 245H49L51 258H37L39 245Z" fill="#f59e0b" stroke="#92400e" stroke-width="1.2"/>
+    </svg>
+  </aside>
+
+  <aside aria-hidden="true" class="hidden xl:flex fixed right-5 top-0 z-20 pointer-events-none flex-col items-center select-none lentera-kanan">
+    <svg width="88" height="295" viewBox="0 0 88 295" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="44" y1="0" x2="44" y2="76" stroke="#b45309" stroke-width="2.5" stroke-dasharray="5 3"/>
+      <circle cx="44" cy="79" r="5" stroke="#d97706" stroke-width="2.2" fill="none"/>
+      <ellipse cx="44" cy="175" rx="34" ry="44" fill="#fbbf24" fill-opacity="0.22" class="cahaya-fanus"/>
+      <path d="M24 106C28 91 36 84 44 84C52 84 60 91 64 106H24Z" fill="#d97706" stroke="#78350f" stroke-width="1.5"/>
+      <rect x="20" y="106" width="48" height="6" rx="2.5" fill="#b45309" stroke="#78350f" stroke-width="1.3"/>
+      <path d="M24 112L17 156L25 212H63L71 156L64 112H24Z" fill="#fef3c7" fill-opacity="0.72" stroke="#b45309" stroke-width="1.8"/>
+      <line x1="44" y1="112" x2="44" y2="212" stroke="#b45309" stroke-width="1.5"/>
+      <line x1="21" y1="156" x2="67" y2="156" stroke="#b45309" stroke-width="1.3" stroke-opacity="0.7"/>
+      <path d="M34 130L44 120L54 130M34 182L44 192L54 182" stroke="#d97706" stroke-width="1.3" fill="none"/>
+      <ellipse cx="44" cy="160" rx="11" ry="18" fill="#fde047" class="cahaya-fanus"/>
+      <circle cx="44" cy="160" r="6" fill="#fffbeb"/>
+      <rect x="22" y="212" width="44" height="6" rx="2.5" fill="#b45309" stroke="#78350f" stroke-width="1.3"/>
+      <path d="M27 218H61L52 229H36L27 218Z" fill="#d97706" stroke="#78350f" stroke-width="1.4"/>
+      <line x1="44" y1="229" x2="44" y2="245" stroke="#b45309" stroke-width="2"/>
+      <path d="M39 245H49L51 258H37L39 245Z" fill="#f59e0b" stroke="#92400e" stroke-width="1.2"/>
+    </svg>
+  </aside>
 
   <!-- ================= HALAMAN LOGIN PIN PENGAJAR ================= -->
   <div id="halamanPin" class="fixed inset-0 bg-islami-krem flex items-center justify-center p-4 z-50">
@@ -80,12 +152,10 @@
 
       <!-- Bayangan / Siluet Masjid Fatih Sultan Mehmet, Menara, Burung & Bulan Sabit -->
       <svg viewBox="0 0 1400 140" preserveAspectRatio="none" class="w-full h-20 sm:h-24 block absolute bottom-0 left-0 pointer-events-none">
-        <!-- Menara Kiri Jauh -->
         <rect x="62" y="48" width="6" height="62" fill="#2c4459" fill-opacity="0.72"/>
         <path d="M61 48 L65 34 L69 48 Z" fill="#2c4459" fill-opacity="0.72"/>
         <rect x="60" y="68" width="10" height="2" fill="#2c4459" fill-opacity="0.72"/>
 
-        <!-- Menara Kembar Sisi Kiri Kubah Utama -->
         <rect x="132" y="34" width="7" height="78" fill="#294054" fill-opacity="0.8"/>
         <path d="M131 34 L135.5 18 L140 34 Z" fill="#294054" fill-opacity="0.8"/>
         <rect x="130" y="56" width="11" height="2.2" fill="#294054" fill-opacity="0.8"/>
@@ -94,31 +164,24 @@
         <path d="M333 34 L337.5 18 L342 34 Z" fill="#294054" fill-opacity="0.8"/>
         <rect x="332" y="56" width="11" height="2.2" fill="#294054" fill-opacity="0.8"/>
 
-        <!-- Kubah Utama & Semi-Kubah Masjid Fatih Sultan Mehmet -->
         <path d="M145 112 L145 94 Q172 68 198 94 Q235 34 272 94 Q298 68 326 94 L326 112 Z" fill="#294054" fill-opacity="0.82"/>
-        <!-- Puncak Alam Kubah Utama -->
         <line x1="235" y1="53" x2="235" y2="41" stroke="#294054" stroke-width="2" stroke-opacity="0.82"/>
         <circle cx="235" cy="39" r="2.2" fill="#294054" fill-opacity="0.82"/>
 
-        <!-- Bangunan & Kubah Sekunder Tengah -->
         <path d="M475 114 L475 96 Q505 84 535 96 L535 114 Z" fill="#324759" fill-opacity="0.65"/>
         <path d="M655 114 L655 86 L678 68 L701 86 L701 114 Z" fill="#3b4956" fill-opacity="0.68"/>
         <path d="M775 114 L775 95 Q805 82 835 95 L835 114 Z" fill="#46474b" fill-opacity="0.62"/>
 
-        <!-- Siluet Bangunan & Menara Kanan -->
         <path d="M1035 114 L1035 88 L1062 72 L1089 88 L1089 114 Z" fill="#5c3e2a" fill-opacity="0.72"/>
         <rect x="1148" y="64" width="6" height="50" fill="#5c3e2a" fill-opacity="0.72"/>
         <path d="M1147 64 L1151 50 L1155 64 Z" fill="#5c3e2a" fill-opacity="0.72"/>
 
-        <!-- Burung-Burung Kecil di Langit -->
         <path d="M645 44 Q650 39 655 44 Q660 39 665 44" stroke="#cbd5e1" stroke-width="1.6" fill="none" stroke-opacity="0.75"/>
         <path d="M698 34 Q702 30 706 34 Q710 30 714 34" stroke="#cbd5e1" stroke-width="1.4" fill="none" stroke-opacity="0.65"/>
         <path d="M742 46 Q746 42 750 46 Q754 42 758 46" stroke="#cbd5e1" stroke-width="1.5" fill="none" stroke-opacity="0.7"/>
 
-        <!-- Bulan Sabit Kanan Atas -->
         <path d="M1248 28 A13 13 0 1 0 1261 43 A10.5 10.5 0 1 1 1248 28 Z" fill="#f5d08a" fill-opacity="0.9"/>
 
-        <!-- Garis Horizon & Transisi ke Latar Krem -->
         <path d="M0 112 Q350 104 700 112 T1400 108 L1400 140 L0 140 Z" fill="#283d4f" fill-opacity="0.55"/>
         <path d="M0 122 Q350 113 700 122 T1400 118 L1400 140 L0 140 Z" fill="#f7f3ea"/>
       </svg>
@@ -146,7 +209,6 @@
       <!-- ================= TAMPILAN 2: BAGIAN DALAM GRUP ================= -->
       <section id="tampilanSantri" class="kartu-krem rounded-2xl p-4 sm:p-6 shadow-md border border-amber-900/15 hidden space-y-4">
 
-        <!-- Baris Judul Grup & Tombol Kembali -->
         <div class="flex flex-wrap justify-between items-center gap-3 pb-3 border-b border-dashed border-amber-900/20">
           <div class="flex items-center gap-2.5">
             <span class="text-xl">📖</span>
@@ -158,7 +220,6 @@
           </button>
         </div>
 
-        <!-- Baris Tanggal, Info Pengajar & Tombol Reset Hari -->
         <div class="rounded-xl bg-[#fbf5e8] border border-amber-900/15 px-3.5 py-3 flex flex-wrap justify-between items-center gap-3">
           <div class="flex items-center gap-2.5">
             <span class="text-sm font-semibold text-stone-700">📅 Tanggal:</span>
@@ -176,7 +237,6 @@
           </div>
         </div>
 
-        <!-- Panel Catatan Opsional (Buka / Tutup) -->
         <div class="rounded-xl bg-[#fcf6ea] border border-dashed border-amber-700/45 overflow-hidden">
           <button type="button" onclick="toggleCatatanGrup()" class="w-full px-4 py-2.5 flex justify-between items-center text-left hover:bg-amber-100/30 transition">
             <span class="text-xs sm:text-sm font-semibold text-stone-800 flex items-center gap-2">
@@ -192,7 +252,6 @@
           </div>
         </div>
 
-        <!-- Ringkasan & Pencarian / Filter Ringkas -->
         <div class="flex flex-col sm:flex-row gap-2.5 justify-between items-stretch sm:items-center">
           <input type="text" id="cariSantri" oninput="renderSantri()" placeholder="🔍 Cari nama santri..."
                  class="sm:w-64 px-3 py-2 bg-[#fcfaf5] border border-amber-900/20 rounded-lg text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-700">
@@ -206,7 +265,6 @@
           </div>
         </div>
 
-        <!-- Daftar Kartu Santri di Dalam Grup -->
         <div id="daftarSantri" class="space-y-3.5"></div>
 
       </section>
@@ -215,7 +273,6 @@
   </div>
 
   <script>
-    // ================= 1. PENGATURAN PIN PENGAJAR =================
     const DAFTAR_PIN = {
       "1234": { nama: "Koordinator", defaultGrup: null },
       "1111": { nama: "Ustadz Ridwan", defaultGrup: "grup-ridwan" },
@@ -224,7 +281,6 @@
       "4444": { nama: "Ustadz Faruq", defaultGrup: "grup-faruq" }
     };
 
-    // ================= 2. DAFTAR GRUP / HALAQAH =================
     const DAFTAR_GRUP = [
       { id: "grup-ridwan", nama: "Halaqah Ridwan", pengajar: "Ustadz Ridwan", ikon: "🪷" },
       { id: "grup-haris", nama: "Halaqah Haris", pengajar: "Ustadz Haris", ikon: "🌹" },
@@ -232,7 +288,6 @@
       { id: "grup-faruq", nama: "Halaqah Faruq", pengajar: "Ustadz Faruq", ikon: "🌺" }
     ];
 
-    // ================= 3. DATA SANTRI =================
     const defaultSantri = [
       { id: 1, nama: "Ahmad Fauzan", grupId: "grup-ridwan" },
       { id: 2, nama: "Muhammad Zaidan", grupId: "grup-ridwan" },
@@ -322,7 +377,6 @@
       return dataHariIni[id]?.status || 'vermedi';
     }
 
-    // ================= 4. LOGIKA LOGIN PIN =================
     function cekPin(e) {
       e.preventDefault();
       const pin = document.getElementById('inputPin').value.trim();
@@ -364,7 +418,6 @@
       masukAplikasi(JSON.parse(sesiTersimpan));
     }
 
-    // ================= 5. NAVIGASI GRUP & SANTRI =================
     function kembaliKeGrup() {
       grupAktif = null;
       document.getElementById('tampilanSantri').classList.add('hidden');
@@ -432,7 +485,6 @@
       });
     }
 
-    // ================= 6. AKSI TOMBOL: VERDI, VERMEDI, IZIN, HASTA =================
     function setStatus(id, statusBaru) {
       dataHariIni[id] = {
         status: statusBaru,
@@ -442,7 +494,6 @@
       renderSantri();
     }
 
-    // ================= 7. FILTER & RENDER KARTU SANTRI =================
     function setFilter(status) {
       filterAktif = status;
       ['semua', 'verdi', 'vermedi', 'izin', 'hasta'].forEach(f => {
@@ -574,7 +625,6 @@
       });
     }
 
-    // ================= 8. SALIN REKAP WHATSAPP =================
     function salinRekapWA() {
       const tgl = formatTanggalID(tanggalAktifISO);
       const judul = document.getElementById('judulLembaga').innerText;
