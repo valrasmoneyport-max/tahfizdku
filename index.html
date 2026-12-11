@@ -62,6 +62,13 @@
 </head>
 <body class="bg-islami-krem text-stone-800 font-sans min-h-screen pb-12 overflow-x-hidden">
 
+  <!-- ================= NOTIFIKASI MUNCUL SAAT SIMPAN ================= -->
+  <div id="toastSimpan"
+       class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-emerald-800 text-amber-50 border border-amber-200/40 px-5 py-3 rounded-2xl shadow-xl text-center">
+    <p class="text-base sm:text-lg font-serif font-bold tracking-wide">Allah razı olsun</p>
+    <p class="text-[11px] text-emerald-100 mt-0.5">Data setoran berhasil disimpan</p>
+  </div>
+
   <!-- ================= LAMPU LENTERA / FANUS GANTUNG RAMADHAN KIRI & KANAN ================= -->
   <aside aria-hidden="true" class="hidden xl:flex fixed left-5 top-0 z-20 pointer-events-none flex-col items-center select-none lentera-kiri">
     <svg width="88" height="295" viewBox="0 0 88 295" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -376,7 +383,7 @@
             <span>Bagikan ke WhatsApp</span>
           </button>
         </div>
-        <p id="pesanSimpanBawah" class="text-xs text-emerald-800 font-medium text-center hidden"></p>
+        <p id="pesanSimpanBawah" class="text-sm font-serif font-bold text-emerald-800 text-center hidden"></p>
 
       </section>
 
@@ -421,6 +428,7 @@
     let filterAktif = 'semua';
     let periodeRekap = 'hari';
     let pengajarAktif = null;
+    let timerToast = null;
 
     document.getElementById('inputTanggalGrup').value = tanggalAktifISO;
     perbaruiBannerTanggal();
@@ -458,16 +466,26 @@
       localStorage.setItem('catatan_grup_' + tanggalAktifISO, JSON.stringify(catatanHariIni));
     }
 
+    function tampilkanUcapanSimpan() {
+      const toast = document.getElementById('toastSimpan');
+      const label = document.getElementById('pesanSimpanBawah');
+
+      label.innerText = 'Allah razı olsun';
+      label.classList.remove('hidden');
+
+      toast.classList.remove('hidden');
+
+      if (timerToast) clearTimeout(timerToast);
+      timerToast = setTimeout(() => {
+        toast.classList.add('hidden');
+        label.classList.add('hidden');
+      }, 3200);
+    }
+
     function simpanDataGrup() {
       simpanCatatanGrup();
       simpanDataTanggal();
-      const label = document.getElementById('pesanSimpanBawah');
-      const jam = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-      label.innerText = `✅ Data tersimpan (${tanggalAktifISO} • pukul ${jam}).`;
-      label.classList.remove('hidden');
-      setTimeout(() => {
-        label.classList.add('hidden');
-      }, 3500);
+      tampilkanUcapanSimpan();
     }
 
     function gantiTanggalGrup() {
