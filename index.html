@@ -16,7 +16,7 @@
     }
 
     .kartu-krem {
-      background-color: rgba(255, 253, 249, 0.95);
+      background-color: rgba(255, 253, 249, 0.96);
       backdrop-filter: blur(2px);
     }
 
@@ -74,7 +74,7 @@
           <h1 id="judulLembaga" class="text-2xl sm:text-3xl font-serif font-bold tracking-wide text-white drop-shadow">
             Halaqah Tahfidz Al-Qur'an
           </h1>
-          <p id="tanggalHariIni" class="text-amber-100/90 text-xs sm:text-sm font-medium mt-1"></p>
+          <p id="tanggalBanner" class="text-amber-100/90 text-xs sm:text-sm font-medium mt-1"></p>
         </div>
       </div>
 
@@ -82,7 +82,6 @@
       <svg viewBox="0 0 1200 120" preserveAspectRatio="none" class="w-full h-14 sm:h-16 block absolute bottom-0 left-0 pointer-events-none">
         <path fill="#1b3040" fill-opacity="0.65" d="M0,120 L0,88 Q70,84 130,92 L155,92 L155,56 Q162,42 169,56 L169,92 L195,92 Q250,42 305,92 L330,92 L330,62 Q337,48 344,62 L344,92 L460,96 Q560,72 670,94 L820,96 L845,96 L845,66 L855,52 L865,66 L865,96 L940,94 Q1060,76 1200,90 L1200,120 Z"/>
         <path fill="#f7f3ea" d="M0,120 L0,104 Q300,92 600,103 T1200,100 L1200,120 Z"/>
-        <!-- Bulan Sabit Kanan Atas -->
         <path fill="#f5d08a" fill-opacity="0.85" d="M1065,34 A11,11 0 1,0 1076,47 A9,9 0 1,1 1065,34 Z"/>
       </svg>
     </header>
@@ -103,58 +102,75 @@
           </button>
         </div>
 
-        <!-- Grid Kartu Grup -->
         <div id="gridGrup" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
       </section>
 
-      <!-- ================= TAMPILAN 2: DAFTAR SANTRI DALAM GRUP ================= -->
-      <section id="tampilanSantri" class="hidden space-y-4">
-        <div class="kartu-krem rounded-2xl p-4 shadow-sm border border-amber-900/15 flex flex-wrap justify-between items-center gap-3">
-          <div>
-            <p class="text-[11px] uppercase tracking-wider text-stone-400 font-semibold">Grup Terpilih</p>
-            <h2 id="judulGrupAktif" class="text-lg font-bold text-stone-800"></h2>
+      <!-- ================= TAMPILAN 2: BAGIAN DALAM GRUP ================= -->
+      <section id="tampilanSantri" class="kartu-krem rounded-2xl p-4 sm:p-6 shadow-md border border-amber-900/15 hidden space-y-4">
+
+        <!-- Baris Judul Grup & Tombol Kembali -->
+        <div class="flex flex-wrap justify-between items-center gap-3 pb-3 border-b border-dashed border-amber-900/20">
+          <div class="flex items-center gap-2.5">
+            <span class="text-xl">📖</span>
+            <span id="ikonGrupAktif" class="text-xl">🪷</span>
+            <h2 id="judulGrupAktif" class="text-xl sm:text-2xl font-bold text-stone-900"></h2>
           </div>
-          <button onclick="kembaliKeGrup()" class="text-xs font-semibold px-3.5 py-2 rounded-lg border border-amber-800/30 bg-[#fcfaf5] hover:bg-amber-50 text-stone-700 transition">
-            ← Pilih Grup Lain
+          <button onclick="kembaliKeGrup()" class="text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-lg border border-amber-800/35 bg-[#fffdf9] hover:bg-amber-50 text-stone-800 transition">
+            ← Grup
           </button>
         </div>
 
-        <!-- Ringkasan Statistik Grup -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center">
-          <div class="kartu-krem p-3 rounded-xl shadow-sm border border-emerald-800/15">
-            <p class="text-xs text-stone-600">verdi</p>
-            <p id="statVerdi" class="text-2xl font-bold text-emerald-700">0</p>
+        <!-- Baris Tanggal, Info Pengajar & Tombol Reset Hari -->
+        <div class="rounded-xl bg-[#fbf5e8] border border-amber-900/15 px-3.5 py-3 flex flex-wrap justify-between items-center gap-3">
+          <div class="flex items-center gap-2.5">
+            <span class="text-sm font-semibold text-stone-700">📅 Tanggal:</span>
+            <input type="date" id="inputTanggalGrup" onchange="gantiTanggalGrup()"
+                   class="px-3 py-1.5 text-sm font-medium bg-white border border-amber-900/25 rounded-lg text-stone-800 focus:outline-none focus:ring-2 focus:ring-emerald-700">
           </div>
-          <div class="bg-[#fdf2f2]/95 p-3 rounded-xl shadow-sm border border-rose-200">
-            <p class="text-xs text-rose-700">vermedi</p>
-            <p id="statVermedi" class="text-2xl font-bold text-rose-700">0</p>
-          </div>
-          <div class="bg-[#fef9ec]/95 p-3 rounded-xl shadow-sm border border-amber-200">
-            <p class="text-xs text-amber-800">izin</p>
-            <p id="statIzin" class="text-2xl font-bold text-amber-800">0</p>
-          </div>
-          <div class="bg-[#f0f9ff]/95 p-3 rounded-xl shadow-sm border border-sky-200">
-            <p class="text-xs text-sky-800">hasta</p>
-            <p id="statHasta" class="text-2xl font-bold text-sky-800">0</p>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="labelPengajarGrup" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-[#f3ead8] text-stone-700 border border-amber-900/15">
+              👤 Pengajar: -
+            </span>
+            <button onclick="resetTanggalIni()" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-300 transition">
+              🗑️ Reset Hari
+            </button>
           </div>
         </div>
 
-        <!-- Pencarian & Filter Status -->
-        <div class="kartu-krem p-3 rounded-xl shadow-sm border border-amber-900/15 space-y-3">
-          <input type="text" id="cariSantri" oninput="renderSantri()" placeholder="🔍 Cari nama santri..." 
-                 class="w-full px-3 py-2 border border-amber-900/20 bg-[#fcfaf5] rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-emerald-700">
-          
-          <div class="grid grid-cols-3 sm:grid-cols-5 gap-1.5 text-xs font-medium">
-            <button onclick="setFilter('semua')" id="btnFilter-semua" class="py-2 px-2 rounded-lg bg-emerald-700 text-white">Semua</button>
-            <button onclick="setFilter('verdi')" id="btnFilter-verdi" class="py-2 px-2 rounded-lg bg-[#efe9dc] text-stone-700 hover:bg-[#e6decb]">verdi</button>
-            <button onclick="setFilter('vermedi')" id="btnFilter-vermedi" class="py-2 px-2 rounded-lg bg-[#efe9dc] text-stone-700 hover:bg-[#e6decb]">vermedi</button>
-            <button onclick="setFilter('izin')" id="btnFilter-izin" class="py-2 px-2 rounded-lg bg-[#efe9dc] text-stone-700 hover:bg-[#e6decb]">izin</button>
-            <button onclick="setFilter('hasta')" id="btnFilter-hasta" class="py-2 px-2 rounded-lg bg-[#efe9dc] text-stone-700 hover:bg-[#e6decb] col-span-2 sm:col-span-1">hasta</button>
+        <!-- Panel Catatan Opsional (Buka / Tutup) -->
+        <div class="rounded-xl bg-[#fcf6ea] border border-dashed border-amber-700/45 overflow-hidden">
+          <button type="button" onclick="toggleCatatanGrup()" class="w-full px-4 py-2.5 flex justify-between items-center text-left hover:bg-amber-100/30 transition">
+            <span class="text-xs sm:text-sm font-semibold text-stone-800 flex items-center gap-2">
+              <span>📝</span>
+              <span>Catatan Halaqah (Opsional)</span>
+            </span>
+            <span id="teksToggleCatatan" class="text-xs font-medium text-stone-500">Buka / Tutup</span>
+          </button>
+          <div id="isiCatatanGrup" class="hidden px-4 pb-3.5 pt-1 border-t border-amber-700/15">
+            <textarea id="teksCatatanGrup" rows="2" oninput="simpanCatatanGrup()"
+                      placeholder="Tulis catatan harian halaqah di sini..."
+                      class="w-full text-xs sm:text-sm p-2.5 rounded-lg bg-white border border-amber-900/20 text-stone-700 focus:outline-none focus:ring-2 focus:ring-emerald-700"></textarea>
           </div>
         </div>
 
-        <!-- Daftar Santri -->
-        <div id="daftarSantri" class="space-y-3"></div>
+        <!-- Ringkasan & Pencarian / Filter Ringkas -->
+        <div class="flex flex-col sm:flex-row gap-2.5 justify-between items-stretch sm:items-center">
+          <input type="text" id="cariSantri" oninput="renderSantri()" placeholder="🔍 Cari nama santri..."
+                 class="sm:w-64 px-3 py-2 bg-[#fcfaf5] border border-amber-900/20 rounded-lg text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-700">
+
+          <div class="flex flex-wrap gap-1.5 text-xs font-medium">
+            <button onclick="setFilter('semua')" id="btnFilter-semua" class="px-2.5 py-1.5 rounded-lg bg-emerald-700 text-white">Semua (<span id="statSemua">0</span>)</button>
+            <button onclick="setFilter('verdi')" id="btnFilter-verdi" class="px-2.5 py-1.5 rounded-lg bg-[#efe9dc] text-stone-700">verdi (<span id="statVerdi">0</span>)</button>
+            <button onclick="setFilter('vermedi')" id="btnFilter-vermedi" class="px-2.5 py-1.5 rounded-lg bg-[#efe9dc] text-stone-700">vermedi (<span id="statVermedi">0</span>)</button>
+            <button onclick="setFilter('izin')" id="btnFilter-izin" class="px-2.5 py-1.5 rounded-lg bg-[#efe9dc] text-stone-700">izin (<span id="statIzin">0</span>)</button>
+            <button onclick="setFilter('hasta')" id="btnFilter-hasta" class="px-2.5 py-1.5 rounded-lg bg-[#efe9dc] text-stone-700">hasta (<span id="statHasta">0</span>)</button>
+          </div>
+        </div>
+
+        <!-- Daftar Kartu Santri di Dalam Grup -->
+        <div id="daftarSantri" class="space-y-3.5"></div>
+
       </section>
 
     </main>
@@ -180,31 +196,88 @@
 
     // ================= 3. DATA SANTRI =================
     const defaultSantri = [
-      { id: 1, nama: "Ahmad Fauzan", grupId: "grup-ridwan" },
-      { id: 2, nama: "Muhammad Zaidan", grupId: "grup-ridwan" },
-      { id: 3, nama: "Mu'adz bin Jabal", grupId: "grup-ridwan" },
-      { id: 4, nama: "Salman Al-Farisi", grupId: "grup-haris" },
-      { id: 5, nama: "Bilal Ramadhan", grupId: "grup-haris" },
-      { id: 6, nama: "Abdullah Azzam", grupId: "grup-haris" },
-      { id: 7, nama: "Fatimah Az-Zahra", grupId: "grup-aisyah" },
-      { id: 8, nama: "Khadijah Humaira", grupId: "grup-aisyah" },
-      { id: 9, nama: "Maryam Salsabila", grupId: "grup-aisyah" },
-      { id: 10, nama: "Umar Al-Khattab", grupId: "grup-faruq" },
-      { id: 11, nama: "Zaid bin Tsabit", grupId: "grup-faruq" }
+      { id: 1, nama: "Ahmad Fauzan", grupId: "grup-ridwan", lencana: "" },
+      { id: 2, nama: "Muhammad Zaidan", grupId: "grup-ridwan", lencana: "" },
+      { id: 3, nama: "Mu'adz bin Jabal", grupId: "grup-ridwan", lencana: "" },
+      { id: 4, nama: "Salman Al-Farisi", grupId: "grup-haris", lencana: "" },
+      { id: 5, nama: "Bilal Ramadhan", grupId: "grup-haris", lencana: "" },
+      { id: 6, nama: "Abdullah Azzam", grupId: "grup-haris", lencana: "" },
+      { id: 7, nama: "Fatimah Az-Zahra", grupId: "grup-aisyah", lencana: "" },
+      { id: 8, nama: "Khadijah Humaira", grupId: "grup-aisyah", lencana: "" },
+      { id: 9, nama: "Maryam Salsabila", grupId: "grup-aisyah", lencana: "" },
+      { id: 10, nama: "Umar Al-Khattab", grupId: "grup-faruq", lencana: "" },
+      { id: 11, nama: "Zaid bin Tsabit", grupId: "grup-faruq", lencana: "" }
     ];
 
-    const keyTanggal = new Date().toISOString().split('T')[0];
-    // Status tiap santri hari ini: 'verdi' | 'vermedi' | 'izin' | 'hasta'
-    let dataHariIni = JSON.parse(localStorage.getItem('status_santri_' + keyTanggal)) || {};
-    let grupAktif = null; // null = tampilan kartu grup; 'semua' = semua santri; atau id grup tertentu
+    const tanggalHariIniISO = new Date().toISOString().split('T')[0];
+    let tanggalAktifISO = tanggalHariIniISO;
+    let dataHariIni = muatDataTanggal(tanggalAktifISO);
+    let catatanHariIni = muatCatatanTanggal(tanggalAktifISO);
+    let grupAktif = null;
     let filterAktif = 'semua';
     let pengajarAktif = null;
 
-    const opsiTanggal = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
-    document.getElementById('tanggalHariIni').innerText = new Date().toLocaleDateString('id-ID', opsiTanggal);
+    document.getElementById('inputTanggalGrup').value = tanggalAktifISO;
+    perbaruiBannerTanggal();
 
-    function simpanLocal() {
-      localStorage.setItem('status_santri_' + keyTanggal, JSON.stringify(dataHariIni));
+    function formatTanggalID(isoStr) {
+      const [y, m, d] = isoStr.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      return dt.toLocaleDateString('id-ID', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+    }
+
+    function perbaruiBannerTanggal() {
+      document.getElementById('tanggalBanner').innerText = formatTanggalID(tanggalAktifISO);
+    }
+
+    function muatDataTanggal(tgl) {
+      return JSON.parse(localStorage.getItem('status_santri_' + tgl)) || {};
+    }
+
+    function simpanDataTanggal() {
+      localStorage.setItem('status_santri_' + tanggalAktifISO, JSON.stringify(dataHariIni));
+    }
+
+    function muatCatatanTanggal(tgl) {
+      return JSON.parse(localStorage.getItem('catatan_grup_' + tgl)) || {};
+    }
+
+    function simpanCatatanTanggal() {
+      localStorage.setItem('catatan_grup_' + tanggalAktifISO, JSON.stringify(catatanHariIni));
+    }
+
+    function gantiTanggalGrup() {
+      const val = document.getElementById('inputTanggalGrup').value;
+      if (!val) return;
+      tanggalAktifISO = val;
+      dataHariIni = muatDataTanggal(tanggalAktifISO);
+      catatanHariIni = muatCatatanTanggal(tanggalAktifISO);
+      perbaruiBannerTanggal();
+      muatIsiCatatanGrup();
+      renderSantri();
+    }
+
+    function resetTanggalIni() {
+      if (!confirm(`Hapus semua status santri pada tanggal ${tanggalAktifISO}?`)) return;
+      dataHariIni = {};
+      simpanDataTanggal();
+      renderSantri();
+    }
+
+    function toggleCatatanGrup() {
+      const box = document.getElementById('isiCatatanGrup');
+      box.classList.toggle('hidden');
+    }
+
+    function muatIsiCatatanGrup() {
+      const kunci = grupAktif || 'semua';
+      document.getElementById('teksCatatanGrup').value = catatanHariIni[kunci] || '';
+    }
+
+    function simpanCatatanGrup() {
+      const kunci = grupAktif || 'semua';
+      catatanHariIni[kunci] = document.getElementById('teksCatatanGrup').value;
+      simpanCatatanTanggal();
     }
 
     function getStatusSantri(id) {
@@ -268,8 +341,11 @@
       setFilter('semua');
 
       const grupObj = DAFTAR_GRUP.find(g => g.id === idGrup);
-      document.getElementById('judulGrupAktif').innerText = grupObj ? `${grupObj.ikon} ${grupObj.nama} (${grupObj.pengajar})` : 'Semua Santri';
+      document.getElementById('ikonGrupAktif').innerText = grupObj ? grupObj.ikon : '🕌';
+      document.getElementById('judulGrupAktif').innerText = grupObj ? grupObj.nama : 'Semua Santri';
+      document.getElementById('labelPengajarGrup').innerText = `👤 Pengajar: ${grupObj ? grupObj.pengajar : 'Semua Pengajar'}`;
 
+      muatIsiCatatanGrup();
       document.getElementById('tampilanGrup').classList.add('hidden');
       document.getElementById('tampilanSantri').classList.remove('hidden');
       renderSantri();
@@ -324,19 +400,18 @@
         status: statusBaru,
         pencatat: pengajarAktif ? pengajarAktif.nama : 'Pengajar'
       };
-      simpanLocal();
+      simpanDataTanggal();
       renderSantri();
     }
 
-    // ================= 7. FILTER & RENDER DAFTAR SANTRI =================
+    // ================= 7. FILTER & RENDER KARTU SANTRI =================
     function setFilter(status) {
       filterAktif = status;
       ['semua', 'verdi', 'vermedi', 'izin', 'hasta'].forEach(f => {
         const btn = document.getElementById('btnFilter-' + f);
-        const isColSpan = f === 'hasta' ? ' col-span-2 sm:col-span-1' : '';
-        btn.className = ((f === status)
-          ? "py-2 px-2 rounded-lg bg-emerald-700 text-white"
-          : "py-2 px-2 rounded-lg bg-[#efe9dc] text-stone-700 hover:bg-[#e6decb]") + isColSpan;
+        btn.className = (f === status)
+          ? "px-2.5 py-1.5 rounded-lg bg-emerald-700 text-white"
+          : "px-2.5 py-1.5 rounded-lg bg-[#efe9dc] text-stone-700 hover:bg-[#e6decb]";
       });
       renderSantri();
     }
@@ -346,24 +421,29 @@
       return defaultSantri.filter(s => s.grupId === grupAktif);
     }
 
-    function badgeStatus(status) {
+    function gayaKartuStatus(status) {
       if (status === 'verdi') {
-        return `<span class="text-[11px] px-2.5 py-0.5 rounded-full font-semibold bg-emerald-100 text-emerald-800">verdi</span>`;
+        return {
+          kartu: 'bg-[#fbfffd] border-emerald-600/70',
+          badge: `<span class="text-[11px] px-2.5 py-0.5 rounded-full font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">verdi</span>`
+        };
       }
       if (status === 'izin') {
-        return `<span class="text-[11px] px-2.5 py-0.5 rounded-full font-semibold bg-amber-100 text-amber-800">izin</span>`;
+        return {
+          kartu: 'bg-[#fffdf7] border-amber-500/75',
+          badge: `<span class="text-[11px] px-2.5 py-0.5 rounded-full font-bold bg-amber-100 text-amber-900 border border-amber-300">izin</span>`
+        };
       }
       if (status === 'hasta') {
-        return `<span class="text-[11px] px-2.5 py-0.5 rounded-full font-semibold bg-sky-100 text-sky-800">hasta</span>`;
+        return {
+          kartu: 'bg-[#fafdff] border-sky-500/75',
+          badge: `<span class="text-[11px] px-2.5 py-0.5 rounded-full font-bold bg-sky-100 text-sky-900 border border-sky-300">hasta</span>`
+        };
       }
-      return `<span class="text-[11px] px-2.5 py-0.5 rounded-full font-semibold bg-rose-100 text-rose-800">vermedi</span>`;
-    }
-
-    function warnaBorderKiri(status) {
-      if (status === 'verdi') return 'border-l-4 border-l-emerald-600 border-amber-900/15';
-      if (status === 'izin') return 'border-l-4 border-l-amber-500 border-amber-900/15';
-      if (status === 'hasta') return 'border-l-4 border-l-sky-500 border-amber-900/15';
-      return 'border-l-4 border-l-rose-400 border-amber-900/15';
+      return {
+        kartu: 'bg-[#fffdf9] border-amber-900/20',
+        badge: `<span class="text-[11px] px-2.5 py-0.5 rounded-full font-bold bg-rose-100 text-rose-800 border border-rose-200">vermedi</span>`
+      };
     }
 
     function renderSantri() {
@@ -382,6 +462,7 @@
         else jmlVermedi++;
       });
 
+      document.getElementById('statSemua').innerText = santriGrup.length;
       document.getElementById('statVerdi').innerText = jmlVerdi;
       document.getElementById('statVermedi').innerText = jmlVermedi;
       document.getElementById('statIzin').innerText = jmlIzin;
@@ -395,40 +476,59 @@
       });
 
       if (daftarTampil.length === 0) {
-        container.innerHTML = `<div class="text-center py-8 text-sm text-stone-500 kartu-krem rounded-xl border border-amber-900/15">Tidak ada data santri pada filter ini.</div>`;
+        container.innerHTML = `<div class="text-center py-8 text-sm text-stone-500 bg-[#fffdf9] rounded-xl border border-amber-900/15">Tidak ada data santri pada filter ini.</div>`;
         return;
       }
 
-      daftarTampil.forEach(santri => {
-        const rec = dataHariIni[santri.id] || {};
+      daftarTampil.forEach((santri, idx) => {
+        const rec = dataHariIni[santri.id];
         const status = getStatusSantri(santri.id);
-        const grupObj = DAFTAR_GRUP.find(g => g.id === santri.grupId);
-        const aktifBtn = (target) => status === target ? 'ring-2 ring-offset-1 ring-stone-700 font-bold' : 'opacity-90 hover:opacity-100';
+        const gaya = gayaKartuStatus(status);
+
+        const kelasVerdi = status === 'verdi'
+          ? 'bg-emerald-100/90 border-2 border-emerald-600 text-emerald-950 font-bold shadow-sm'
+          : 'bg-[#fcfaf5] border border-stone-300/90 text-stone-700 hover:bg-emerald-50/60 font-semibold';
+
+        const kelasVermedi = status === 'vermedi'
+          ? 'bg-rose-100/90 border-2 border-rose-500 text-rose-950 font-bold shadow-sm'
+          : 'bg-[#fcfaf5] border border-stone-300/90 text-stone-700 hover:bg-rose-50/60 font-semibold';
+
+        const kelasIzin = status === 'izin'
+          ? 'bg-amber-100/90 border-2 border-amber-500 text-amber-950 font-bold shadow-sm'
+          : 'bg-[#fcfaf5] border border-stone-300/90 text-stone-700 hover:bg-amber-50/60 font-semibold';
+
+        const kelasHasta = status === 'hasta'
+          ? 'bg-sky-100/90 border-2 border-sky-500 text-sky-950 font-bold shadow-sm'
+          : 'bg-[#fcfaf5] border border-stone-300/90 text-stone-700 hover:bg-sky-50/60 font-semibold';
 
         const card = document.createElement('div');
-        card.className = `p-4 rounded-xl shadow-sm border flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 kartu-krem ${warnaBorderKiri(status)}`;
+        card.className = `rounded-xl p-4 border shadow-sm space-y-3 transition ${gaya.kartu}`;
 
         card.innerHTML = `
-          <div class="space-y-1">
+          <div class="flex flex-wrap justify-between items-center gap-2">
             <div class="flex flex-wrap items-center gap-2">
-              <h3 class="font-bold text-stone-800">${santri.nama}</h3>
-              ${badgeStatus(status)}
+              <h3 class="text-base sm:text-lg font-bold text-stone-900">${idx + 1}. ${santri.nama}</h3>
+              ${rec ? gaya.badge : ''}
             </div>
-            <p class="text-xs text-stone-500">${grupObj ? `${grupObj.ikon} ${grupObj.nama}` : ''}${rec.pencatat ? ` • <span class="text-stone-400">${rec.pencatat}</span>` : ''}</p>
+            ${rec?.pencatat ? `<span class="text-[11px] text-stone-400">Dicatat: ${rec.pencatat}</span>` : ''}
           </div>
 
-          <div class="flex flex-wrap gap-1.5 shrink-0">
-            <button onclick="setStatus(${santri.id}, 'verdi')" class="bg-emerald-700 hover:bg-emerald-800 text-white text-xs px-3 py-1.5 rounded-lg transition ${aktifBtn('verdi')}">
-              verdi
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs sm:text-sm">
+            <button onclick="setStatus(${santri.id}, 'verdi')" class="py-2.5 px-3 rounded-xl transition flex items-center justify-center gap-1.5 ${kelasVerdi}">
+              <span>✅</span>
+              <span>verdi</span>
             </button>
-            <button onclick="setStatus(${santri.id}, 'vermedi')" class="bg-rose-100 hover:bg-rose-200 text-rose-800 text-xs px-3 py-1.5 rounded-lg font-medium transition ${aktifBtn('vermedi')}">
-              vermedi
+            <button onclick="setStatus(${santri.id}, 'vermedi')" class="py-2.5 px-3 rounded-xl transition flex items-center justify-center gap-1.5 ${kelasVermedi}">
+              <span>❌</span>
+              <span>vermedi</span>
             </button>
-            <button onclick="setStatus(${santri.id}, 'izin')" class="bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs px-3 py-1.5 rounded-lg font-medium transition ${aktifBtn('izin')}">
-              izin
+            <button onclick="setStatus(${santri.id}, 'izin')" class="py-2.5 px-3 rounded-xl transition flex items-center justify-center gap-1.5 ${kelasIzin}">
+              <span>📌</span>
+              <span>izin</span>
             </button>
-            <button onclick="setStatus(${santri.id}, 'hasta')" class="bg-sky-100 hover:bg-sky-200 text-sky-900 text-xs px-3 py-1.5 rounded-lg font-medium transition ${aktifBtn('hasta')}">
-              hasta
+            <button onclick="setStatus(${santri.id}, 'hasta')" class="py-2.5 px-3 rounded-xl transition flex items-center justify-center gap-1.5 ${kelasHasta}">
+              <span>🤒</span>
+              <span>hasta</span>
             </button>
           </div>
         `;
@@ -438,7 +538,7 @@
 
     // ================= 8. SALIN REKAP WHATSAPP =================
     function salinRekapWA() {
-      const tgl = document.getElementById('tanggalHariIni').innerText;
+      const tgl = formatTanggalID(tanggalAktifISO);
       const judul = document.getElementById('judulLembaga').innerText;
       const grupObj = DAFTAR_GRUP.find(g => g.id === grupAktif);
       const labelGrup = grupObj ? `${grupObj.nama} (${grupObj.pengajar})` : 'Semua Grup';
@@ -455,13 +555,13 @@
       teks += `*✅ verdi:*\n`;
       teks += kelompok.verdi.length ? kelompok.verdi.map(s => `- ${s.nama}`).join('\n') + '\n' : `-(Kosong)-\n`;
 
-      teks += `\n*⏳ vermedi:*\n`;
+      teks += `\n*❌ vermedi:*\n`;
       teks += kelompok.vermedi.length ? kelompok.vermedi.map(s => `- ${s.nama}`).join('\n') + '\n' : `-(Kosong)-\n`;
 
-      teks += `\n*📝 izin:*\n`;
+      teks += `\n*📌 izin:*\n`;
       teks += kelompok.izin.length ? kelompok.izin.map(s => `- ${s.nama}`).join('\n') + '\n' : `-(Kosong)-\n`;
 
-      teks += `\n*🩺 hasta:*\n`;
+      teks += `\n*🤒 hasta:*\n`;
       teks += kelompok.hasta.length ? kelompok.hasta.map(s => `- ${s.nama}`).join('\n') + '\n' : `-(Kosong)-\n`;
 
       navigator.clipboard.writeText(teks);
