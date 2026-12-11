@@ -16,8 +16,12 @@
     }
 
     .kartu-krem {
-      background-color: rgba(255, 253, 249, 0.94);
+      background-color: rgba(255, 253, 249, 0.95);
       backdrop-filter: blur(2px);
+    }
+
+    .banner-masjid {
+      background: linear-gradient(105deg, #162a3a 0%, #243b4d 48%, #5b3822 100%);
     }
   </style>
 </head>
@@ -31,14 +35,14 @@
       </div>
       <div>
         <h1 class="text-xl font-bold text-stone-800">Akses Khusus Pengajar</h1>
-        <p class="text-xs text-stone-500 mt-1">Masukkan PIN Pengajar untuk membuka data & status santri.</p>
+        <p class="text-xs text-stone-500 mt-1">Masukkan PIN Pengajar untuk membuka grup & status setoran santri.</p>
       </div>
 
       <form onsubmit="cekPin(event)" class="space-y-4">
         <div>
           <input type="password" id="inputPin" inputmode="numeric" maxlength="6" required
                  placeholder="••••"
-                 class="w-full text-center text-2xl tracking-[0.5em] font-bold py-3 px-4 border-2 border-amber-900/20 bg-[#fcfaf5] rounded-xl focus:outline-none focus:border-emerald-600">
+                 class="w-full text-center text-2xl tracking-[0.5em] font-bold py-3 px-4 border-2 border-amber-900/20 bg-[#fcfaf5] rounded-xl focus:outline-none focus:border-emerald-700">
           <p id="pesanErrorPin" class="text-xs text-rose-600 font-medium mt-2 hidden">❌ PIN tidak terdaftar. Silakan coba lagi.</p>
         </div>
         <button type="submit" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-semibold py-3 rounded-xl shadow-md transition">
@@ -50,71 +54,108 @@
 
   <!-- ================= HALAMAN UTAMA APLIKASI ================= -->
   <div id="aplikasiUtama" class="hidden">
-    <!-- Header -->
-    <header class="bg-emerald-800 text-amber-50 p-4 shadow-md border-b border-amber-200/20">
-      <div class="max-w-3xl mx-auto flex justify-between items-center gap-2">
-        <div>
-          <h1 class="text-lg sm:text-xl font-bold">📖 Monitoring Setoran</h1>
-          <p id="tanggalHariIni" class="text-emerald-100 text-xs mt-0.5"></p>
-          <p id="infoLoginPengajar" class="text-[11px] bg-emerald-950/50 inline-block px-2 py-0.5 rounded mt-1.5 text-amber-100"></p>
+
+    <!-- Banner Atas dengan Siluet Masjid & Bulan Sabit -->
+    <header class="banner-masjid text-white relative overflow-hidden shadow-md border-b border-amber-200/30">
+      <div class="max-w-4xl mx-auto px-4 pt-5 pb-12 relative z-10">
+        <div class="flex justify-between items-start gap-2">
+          <div id="infoLoginPengajar" class="text-[11px] bg-black/30 border border-white/15 px-2.5 py-1 rounded-full text-amber-100"></div>
+          <div class="flex gap-2">
+            <button onclick="salinRekapWA()" class="bg-emerald-700/90 hover:bg-emerald-600 text-xs px-3 py-1.5 rounded-lg font-medium border border-emerald-300/30 transition whitespace-nowrap">
+              📋 Rekap WA
+            </button>
+            <button onclick="keluarPin()" class="bg-black/35 hover:bg-rose-700 text-xs px-3 py-1.5 rounded-lg font-medium border border-white/15 transition whitespace-nowrap">
+              🔒 Kunci
+            </button>
+          </div>
         </div>
-        <div class="flex flex-col sm:flex-row gap-2 items-end sm:items-center">
-          <button onclick="salinRekapWA()" class="bg-emerald-600 hover:bg-emerald-500 text-xs px-3 py-2 rounded-lg font-medium border border-emerald-300/40 transition whitespace-nowrap">
-            📋 Rekap WA
-          </button>
-          <button onclick="keluarPin()" class="bg-emerald-950/60 hover:bg-rose-700 text-xs px-3 py-2 rounded-lg font-medium transition whitespace-nowrap">
-            🔒 Kunci
-          </button>
+
+        <div class="text-center mt-2">
+          <h1 id="judulLembaga" class="text-2xl sm:text-3xl font-serif font-bold tracking-wide text-white drop-shadow">
+            Halaqah Tahfidz Al-Qur'an
+          </h1>
+          <p id="tanggalHariIni" class="text-amber-100/90 text-xs sm:text-sm font-medium mt-1"></p>
         </div>
       </div>
+
+      <!-- Siluet Kubah, Menara & Bulan Sabit -->
+      <svg viewBox="0 0 1200 120" preserveAspectRatio="none" class="w-full h-14 sm:h-16 block absolute bottom-0 left-0 pointer-events-none">
+        <path fill="#1b3040" fill-opacity="0.65" d="M0,120 L0,88 Q70,84 130,92 L155,92 L155,56 Q162,42 169,56 L169,92 L195,92 Q250,42 305,92 L330,92 L330,62 Q337,48 344,62 L344,92 L460,96 Q560,72 670,94 L820,96 L845,96 L845,66 L855,52 L865,66 L865,96 L940,94 Q1060,76 1200,90 L1200,120 Z"/>
+        <path fill="#f7f3ea" d="M0,120 L0,104 Q300,92 600,103 T1200,100 L1200,120 Z"/>
+        <!-- Bulan Sabit Kanan Atas -->
+        <path fill="#f5d08a" fill-opacity="0.85" d="M1065,34 A11,11 0 1,0 1076,47 A9,9 0 1,1 1065,34 Z"/>
+      </svg>
     </header>
 
-    <main class="max-w-3xl mx-auto p-4 space-y-4">
+    <main class="max-w-4xl mx-auto p-4 sm:p-5 space-y-4">
 
-      <!-- Filter Kelompok Halaqah / Pengajar -->
-      <div class="kartu-krem p-3.5 rounded-xl shadow-sm border border-amber-900/15 flex items-center justify-between gap-3">
-        <label for="pilihHalaqah" class="text-xs font-semibold text-stone-700 whitespace-nowrap">🕌 Kelompok Halaqah:</label>
-        <select id="pilihHalaqah" onchange="renderSantri()" class="w-full p-2 text-sm font-medium border border-amber-900/20 rounded-lg bg-[#fcfaf5] focus:outline-none focus:ring-2 focus:ring-emerald-600">
-          <option value="semua">Semua Halaqah</option>
-        </select>
-      </div>
+      <!-- ================= TAMPILAN 1: PILIH GRUP / HALAQAH ================= -->
+      <section id="tampilanGrup" class="kartu-krem rounded-2xl p-4 sm:p-6 shadow-md border border-amber-900/15 space-y-5">
+        <div class="flex flex-wrap justify-between items-center gap-3 pb-3 border-b border-dashed border-amber-900/20">
+          <div class="flex items-center gap-2">
+            <span class="text-xl">📖</span>
+            <h2 class="text-lg sm:text-xl font-bold text-stone-800">
+              Setoran Harian <span class="text-amber-800/40 mx-1">•</span> Pilih Grup
+            </h2>
+          </div>
+          <button onclick="bukaDaftarSantri('semua')" class="text-xs font-semibold px-3.5 py-2 rounded-lg border border-amber-800/30 bg-[#fcfaf5] hover:bg-amber-50 text-stone-700 transition">
+            Lihat Semua Santri
+          </button>
+        </div>
 
-      <!-- Ringkasan Statistik Hari Ini -->
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center">
-        <div class="kartu-krem p-3 rounded-xl shadow-sm border border-emerald-800/15">
-          <p class="text-xs text-stone-600">verdi</p>
-          <p id="statVerdi" class="text-2xl font-bold text-emerald-700">0</p>
-        </div>
-        <div class="bg-[#fdf2f2]/95 p-3 rounded-xl shadow-sm border border-rose-200">
-          <p class="text-xs text-rose-700">vermedi</p>
-          <p id="statVermedi" class="text-2xl font-bold text-rose-700">0</p>
-        </div>
-        <div class="bg-[#fef9ec]/95 p-3 rounded-xl shadow-sm border border-amber-200">
-          <p class="text-xs text-amber-800">izin</p>
-          <p id="statIzin" class="text-2xl font-bold text-amber-800">0</p>
-        </div>
-        <div class="bg-[#f0f9ff]/95 p-3 rounded-xl shadow-sm border border-sky-200">
-          <p class="text-xs text-sky-800">hasta</p>
-          <p id="statHasta" class="text-2xl font-bold text-sky-800">0</p>
-        </div>
-      </div>
+        <!-- Grid Kartu Grup -->
+        <div id="gridGrup" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </section>
 
-      <!-- Pencarian & Filter Status -->
-      <div class="kartu-krem p-3 rounded-xl shadow-sm border border-amber-900/15 space-y-3">
-        <input type="text" id="cariSantri" oninput="renderSantri()" placeholder="🔍 Cari nama santri..." 
-               class="w-full px-3 py-2 border border-amber-900/20 bg-[#fcfaf5] rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600">
-        
-        <div class="grid grid-cols-3 sm:grid-cols-5 gap-1.5 text-xs font-medium">
-          <button onclick="setFilter('semua')" id="btnFilter-semua" class="py-2 px-2 rounded-lg bg-emerald-700 text-white">Semua</button>
-          <button onclick="setFilter('verdi')" id="btnFilter-verdi" class="py-2 px-2 rounded-lg bg-[#efe9dc] text-stone-700 hover:bg-[#e6decb]">verdi</button>
-          <button onclick="setFilter('vermedi')" id="btnFilter-vermedi" class="py-2 px-2 rounded-lg bg-[#efe9dc] text-stone-700 hover:bg-[#e6decb]">vermedi</button>
-          <button onclick="setFilter('izin')" id="btnFilter-izin" class="py-2 px-2 rounded-lg bg-[#efe9dc] text-stone-700 hover:bg-[#e6decb]">izin</button>
-          <button onclick="setFilter('hasta')" id="btnFilter-hasta" class="py-2 px-2 rounded-lg bg-[#efe9dc] text-stone-700 hover:bg-[#e6decb] col-span-2 sm:col-span-1">hasta</button>
+      <!-- ================= TAMPILAN 2: DAFTAR SANTRI DALAM GRUP ================= -->
+      <section id="tampilanSantri" class="hidden space-y-4">
+        <div class="kartu-krem rounded-2xl p-4 shadow-sm border border-amber-900/15 flex flex-wrap justify-between items-center gap-3">
+          <div>
+            <p class="text-[11px] uppercase tracking-wider text-stone-400 font-semibold">Grup Terpilih</p>
+            <h2 id="judulGrupAktif" class="text-lg font-bold text-stone-800"></h2>
+          </div>
+          <button onclick="kembaliKeGrup()" class="text-xs font-semibold px-3.5 py-2 rounded-lg border border-amber-800/30 bg-[#fcfaf5] hover:bg-amber-50 text-stone-700 transition">
+            ← Pilih Grup Lain
+          </button>
         </div>
-      </div>
 
-      <!-- Daftar Santri -->
-      <div id="daftarSantri" class="space-y-3"></div>
+        <!-- Ringkasan Statistik Grup -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center">
+          <div class="kartu-krem p-3 rounded-xl shadow-sm border border-emerald-800/15">
+            <p class="text-xs text-stone-600">verdi</p>
+            <p id="statVerdi" class="text-2xl font-bold text-emerald-700">0</p>
+          </div>
+          <div class="bg-[#fdf2f2]/95 p-3 rounded-xl shadow-sm border border-rose-200">
+            <p class="text-xs text-rose-700">vermedi</p>
+            <p id="statVermedi" class="text-2xl font-bold text-rose-700">0</p>
+          </div>
+          <div class="bg-[#fef9ec]/95 p-3 rounded-xl shadow-sm border border-amber-200">
+            <p class="text-xs text-amber-800">izin</p>
+            <p id="statIzin" class="text-2xl font-bold text-amber-800">0</p>
+          </div>
+          <div class="bg-[#f0f9ff]/95 p-3 rounded-xl shadow-sm border border-sky-200">
+            <p class="text-xs text-sky-800">hasta</p>
+            <p id="statHasta" class="text-2xl font-bold text-sky-800">0</p>
+          </div>
+        </div>
+
+        <!-- Pencarian & Filter Status -->
+        <div class="kartu-krem p-3 rounded-xl shadow-sm border border-amber-900/15 space-y-3">
+          <input type="text" id="cariSantri" oninput="renderSantri()" placeholder="🔍 Cari nama santri..." 
+                 class="w-full px-3 py-2 border border-amber-900/20 bg-[#fcfaf5] rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-emerald-700">
+          
+          <div class="grid grid-cols-3 sm:grid-cols-5 gap-1.5 text-xs font-medium">
+            <button onclick="setFilter('semua')" id="btnFilter-semua" class="py-2 px-2 rounded-lg bg-emerald-700 text-white">Semua</button>
+            <button onclick="setFilter('verdi')" id="btnFilter-verdi" class="py-2 px-2 rounded-lg bg-[#efe9dc] text-stone-700 hover:bg-[#e6decb]">verdi</button>
+            <button onclick="setFilter('vermedi')" id="btnFilter-vermedi" class="py-2 px-2 rounded-lg bg-[#efe9dc] text-stone-700 hover:bg-[#e6decb]">vermedi</button>
+            <button onclick="setFilter('izin')" id="btnFilter-izin" class="py-2 px-2 rounded-lg bg-[#efe9dc] text-stone-700 hover:bg-[#e6decb]">izin</button>
+            <button onclick="setFilter('hasta')" id="btnFilter-hasta" class="py-2 px-2 rounded-lg bg-[#efe9dc] text-stone-700 hover:bg-[#e6decb] col-span-2 sm:col-span-1">hasta</button>
+          </div>
+        </div>
+
+        <!-- Daftar Santri -->
+        <div id="daftarSantri" class="space-y-3"></div>
+      </section>
 
     </main>
   </div>
@@ -122,26 +163,40 @@
   <script>
     // ================= 1. PENGATURAN PIN PENGAJAR =================
     const DAFTAR_PIN = {
-      "1234": { nama: "Admin / Koordinator", defaultHalaqah: "semua" },
-      "1111": { nama: "Ustadz Ridwan", defaultHalaqah: "Halaqah Ustadz Ridwan" },
-      "2222": { nama: "Ustadz Haris", defaultHalaqah: "Halaqah Ustadz Haris" },
-      "3333": { nama: "Ustadzah Aisyah", defaultHalaqah: "Halaqah Ustadzah Aisyah" }
+      "1234": { nama: "Koordinator", defaultGrup: null },
+      "1111": { nama: "Ustadz Ridwan", defaultGrup: "grup-ridwan" },
+      "2222": { nama: "Ustadz Haris", defaultGrup: "grup-haris" },
+      "3333": { nama: "Ustadzah Aisyah", defaultGrup: "grup-aisyah" },
+      "4444": { nama: "Ustadz Faruq", defaultGrup: "grup-faruq" }
     };
 
-    // ================= 2. DATA SANTRI =================
+    // ================= 2. DAFTAR GRUP / HALAQAH =================
+    const DAFTAR_GRUP = [
+      { id: "grup-ridwan", nama: "Halaqah Ridwan", pengajar: "Ustadz Ridwan", ikon: "🪷" },
+      { id: "grup-haris", nama: "Halaqah Haris", pengajar: "Ustadz Haris", ikon: "🌹" },
+      { id: "grup-aisyah", nama: "Halaqah Aisyah", pengajar: "Ustadzah Aisyah", ikon: "🌷" },
+      { id: "grup-faruq", nama: "Halaqah Faruq", pengajar: "Ustadz Faruq", ikon: "🌺" }
+    ];
+
+    // ================= 3. DATA SANTRI =================
     const defaultSantri = [
-      { id: 1, nama: "Ahmad Fauzan", halaqah: "Halaqah Ustadz Ridwan" },
-      { id: 2, nama: "Muhammad Zaidan", halaqah: "Halaqah Ustadz Ridwan" },
-      { id: 3, nama: "Mu'adz bin Jabal", halaqah: "Halaqah Ustadz Ridwan" },
-      { id: 4, nama: "Salman Al-Farisi", halaqah: "Halaqah Ustadz Haris" },
-      { id: 5, nama: "Bilal Ramadhan", halaqah: "Halaqah Ustadz Haris" },
-      { id: 6, nama: "Fatimah Az-Zahra", halaqah: "Halaqah Ustadzah Aisyah" },
-      { id: 7, nama: "Khadijah Humaira", halaqah: "Halaqah Ustadzah Aisyah" }
+      { id: 1, nama: "Ahmad Fauzan", grupId: "grup-ridwan" },
+      { id: 2, nama: "Muhammad Zaidan", grupId: "grup-ridwan" },
+      { id: 3, nama: "Mu'adz bin Jabal", grupId: "grup-ridwan" },
+      { id: 4, nama: "Salman Al-Farisi", grupId: "grup-haris" },
+      { id: 5, nama: "Bilal Ramadhan", grupId: "grup-haris" },
+      { id: 6, nama: "Abdullah Azzam", grupId: "grup-haris" },
+      { id: 7, nama: "Fatimah Az-Zahra", grupId: "grup-aisyah" },
+      { id: 8, nama: "Khadijah Humaira", grupId: "grup-aisyah" },
+      { id: 9, nama: "Maryam Salsabila", grupId: "grup-aisyah" },
+      { id: 10, nama: "Umar Al-Khattab", grupId: "grup-faruq" },
+      { id: 11, nama: "Zaid bin Tsabit", grupId: "grup-faruq" }
     ];
 
     const keyTanggal = new Date().toISOString().split('T')[0];
     // Status tiap santri hari ini: 'verdi' | 'vermedi' | 'izin' | 'hasta'
     let dataHariIni = JSON.parse(localStorage.getItem('status_santri_' + keyTanggal)) || {};
+    let grupAktif = null; // null = tampilan kartu grup; 'semua' = semua santri; atau id grup tertentu
     let filterAktif = 'semua';
     let pengajarAktif = null;
 
@@ -156,19 +211,7 @@
       return dataHariIni[id]?.status || 'vermedi';
     }
 
-    function muatDaftarHalaqah() {
-      const selectHalaqah = document.getElementById('pilihHalaqah');
-      const daftarUnik = [...new Set(defaultSantri.map(s => s.halaqah))];
-      selectHalaqah.innerHTML = '<option value="semua">Semua Halaqah</option>';
-      daftarUnik.forEach(h => {
-        const opt = document.createElement('option');
-        opt.value = h;
-        opt.innerText = h;
-        selectHalaqah.appendChild(opt);
-      });
-    }
-
-    // ================= 3. LOGIKA LOGIN PIN =================
+    // ================= 4. LOGIKA LOGIN PIN =================
     function cekPin(e) {
       e.preventDefault();
       const pin = document.getElementById('inputPin').value.trim();
@@ -189,11 +232,13 @@
       pengajarAktif = akun;
       document.getElementById('halamanPin').classList.add('hidden');
       document.getElementById('aplikasiUtama').classList.remove('hidden');
-      document.getElementById('infoLoginPengajar').innerText = `👤 Masuk sebagai: ${akun.nama}`;
-      
-      muatDaftarHalaqah();
-      document.getElementById('pilihHalaqah').value = akun.defaultHalaqah;
-      renderSantri();
+      document.getElementById('infoLoginPengajar').innerText = `👤 ${akun.nama}`;
+
+      if (akun.defaultGrup) {
+        bukaDaftarSantri(akun.defaultGrup);
+      } else {
+        kembaliKeGrup();
+      }
     }
 
     function keluarPin() {
@@ -208,7 +253,72 @@
       masukAplikasi(JSON.parse(sesiTersimpan));
     }
 
-    // ================= 4. AKSI TOMBOL: VERDI, VERMEDI, IZIN, HASTA =================
+    // ================= 5. NAVIGASI GRUP & SANTRI =================
+    function kembaliKeGrup() {
+      grupAktif = null;
+      document.getElementById('tampilanSantri').classList.add('hidden');
+      document.getElementById('tampilanGrup').classList.remove('hidden');
+      renderGrup();
+    }
+
+    function bukaDaftarSantri(idGrup) {
+      grupAktif = idGrup;
+      filterAktif = 'semua';
+      document.getElementById('cariSantri').value = '';
+      setFilter('semua');
+
+      const grupObj = DAFTAR_GRUP.find(g => g.id === idGrup);
+      document.getElementById('judulGrupAktif').innerText = grupObj ? `${grupObj.ikon} ${grupObj.nama} (${grupObj.pengajar})` : 'Semua Santri';
+
+      document.getElementById('tampilanGrup').classList.add('hidden');
+      document.getElementById('tampilanSantri').classList.remove('hidden');
+      renderSantri();
+    }
+
+    function renderGrup() {
+      const grid = document.getElementById('gridGrup');
+      grid.innerHTML = '';
+
+      DAFTAR_GRUP.forEach(grup => {
+        const anggota = defaultSantri.filter(s => s.grupId === grup.id);
+        const total = anggota.length;
+        const sudahDiabsen = anggota.filter(s => !!dataHariIni[s.id]).length;
+        const lengkap = total > 0 && sudahDiabsen === total;
+
+        const card = document.createElement('div');
+        card.onclick = () => bukaDaftarSantri(grup.id);
+        card.className = "cursor-pointer rounded-xl p-4 sm:p-5 bg-[#fffdf9] hover:bg-[#fcf7ec] border border-amber-900/45 hover:border-emerald-700 shadow-sm transition space-y-3";
+
+        card.innerHTML = `
+          <div class="flex justify-between items-start gap-2">
+            <span class="text-2xl leading-none">${grup.ikon}</span>
+            <span class="text-xs font-semibold px-3 py-1 rounded-full bg-[#f4efe4] text-stone-700 border border-amber-900/20">
+              ${total} Santri
+            </span>
+          </div>
+
+          <div>
+            <h3 class="text-lg font-bold text-stone-900">${grup.nama}</h3>
+            <p class="text-xs text-stone-500 mt-0.5 flex items-center gap-1.5">
+              <span>👤</span>
+              <span>Pengajar: ${grup.pengajar}</span>
+            </p>
+          </div>
+
+          <div class="w-full py-2 px-3 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 ${
+            lengkap
+              ? 'bg-emerald-100/80 text-emerald-900 border border-emerald-200'
+              : 'bg-amber-100/70 text-amber-950 border border-amber-200'
+          }">
+            <span>${lengkap ? '✅' : '🕒'}</span>
+            <span>Hari ini: ${sudahDiabsen}/${total} Tercatat</span>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // ================= 6. AKSI TOMBOL: VERDI, VERMEDI, IZIN, HASTA =================
     function setStatus(id, statusBaru) {
       dataHariIni[id] = {
         status: statusBaru,
@@ -218,7 +328,7 @@
       renderSantri();
     }
 
-    // ================= 5. FILTER & RENDER DAFTAR SANTRI =================
+    // ================= 7. FILTER & RENDER DAFTAR SANTRI =================
     function setFilter(status) {
       filterAktif = status;
       ['semua', 'verdi', 'vermedi', 'izin', 'hasta'].forEach(f => {
@@ -231,10 +341,9 @@
       renderSantri();
     }
 
-    function getSantriSesuaiHalaqah() {
-      const halaqahDipilih = document.getElementById('pilihHalaqah').value;
-      if (halaqahDipilih === 'semua') return defaultSantri;
-      return defaultSantri.filter(s => s.halaqah === halaqahDipilih);
+    function getSantriGrupAktif() {
+      if (!grupAktif || grupAktif === 'semua') return defaultSantri;
+      return defaultSantri.filter(s => s.grupId === grupAktif);
     }
 
     function badgeStatus(status) {
@@ -262,10 +371,10 @@
       const container = document.getElementById('daftarSantri');
       container.innerHTML = '';
 
-      const santriHalaqah = getSantriSesuaiHalaqah();
+      const santriGrup = getSantriGrupAktif();
 
       let jmlVerdi = 0, jmlVermedi = 0, jmlIzin = 0, jmlHasta = 0;
-      santriHalaqah.forEach(s => {
+      santriGrup.forEach(s => {
         const st = getStatusSantri(s.id);
         if (st === 'verdi') jmlVerdi++;
         else if (st === 'izin') jmlIzin++;
@@ -278,7 +387,7 @@
       document.getElementById('statIzin').innerText = jmlIzin;
       document.getElementById('statHasta').innerText = jmlHasta;
 
-      const daftarTampil = santriHalaqah.filter(santri => {
+      const daftarTampil = santriGrup.filter(santri => {
         const st = getStatusSantri(santri.id);
         if (!santri.nama.toLowerCase().includes(keyword)) return false;
         if (filterAktif !== 'semua' && st !== filterAktif) return false;
@@ -293,6 +402,7 @@
       daftarTampil.forEach(santri => {
         const rec = dataHariIni[santri.id] || {};
         const status = getStatusSantri(santri.id);
+        const grupObj = DAFTAR_GRUP.find(g => g.id === santri.grupId);
         const aktifBtn = (target) => status === target ? 'ring-2 ring-offset-1 ring-stone-700 font-bold' : 'opacity-90 hover:opacity-100';
 
         const card = document.createElement('div');
@@ -304,7 +414,7 @@
               <h3 class="font-bold text-stone-800">${santri.nama}</h3>
               ${badgeStatus(status)}
             </div>
-            <p class="text-xs text-stone-500">🕌 ${santri.halaqah}${rec.pencatat ? ` • <span class="text-stone-400">${rec.pencatat}</span>` : ''}</p>
+            <p class="text-xs text-stone-500">${grupObj ? `${grupObj.ikon} ${grupObj.nama}` : ''}${rec.pencatat ? ` • <span class="text-stone-400">${rec.pencatat}</span>` : ''}</p>
           </div>
 
           <div class="flex flex-wrap gap-1.5 shrink-0">
@@ -326,12 +436,13 @@
       });
     }
 
-    // ================= 6. SALIN REKAP WHATSAPP =================
+    // ================= 8. SALIN REKAP WHATSAPP =================
     function salinRekapWA() {
       const tgl = document.getElementById('tanggalHariIni').innerText;
-      const halaqahDipilih = document.getElementById('pilihHalaqah').value;
-      const labelHalaqah = halaqahDipilih === 'semua' ? 'Semua Halaqah' : halaqahDipilih;
-      const daftarRekap = getSantriSesuaiHalaqah();
+      const judul = document.getElementById('judulLembaga').innerText;
+      const grupObj = DAFTAR_GRUP.find(g => g.id === grupAktif);
+      const labelGrup = grupObj ? `${grupObj.nama} (${grupObj.pengajar})` : 'Semua Grup';
+      const daftarRekap = getSantriGrupAktif();
 
       const kelompok = { verdi: [], vermedi: [], izin: [], hasta: [] };
       daftarRekap.forEach(s => {
@@ -339,7 +450,7 @@
         kelompok[st].push(s);
       });
 
-      let teks = `*REKAP SETORAN AL-QUR'AN*\n🕌 *${labelHalaqah}*\n📅 ${tgl}\n\n`;
+      let teks = `*REKAP SETORAN - ${judul.toUpperCase()}*\n🕌 *${labelGrup}*\n📅 ${tgl}\n\n`;
 
       teks += `*✅ verdi:*\n`;
       teks += kelompok.verdi.length ? kelompok.verdi.map(s => `- ${s.nama}`).join('\n') + '\n' : `-(Kosong)-\n`;
@@ -354,7 +465,7 @@
       teks += kelompok.hasta.length ? kelompok.hasta.map(s => `- ${s.nama}`).join('\n') + '\n' : `-(Kosong)-\n`;
 
       navigator.clipboard.writeText(teks);
-      alert(`Rekap untuk "${labelHalaqah}" berhasil disalin! Siap ditempel ke WhatsApp.`);
+      alert(`Rekap untuk "${labelGrup}" berhasil disalin! Siap ditempel ke WhatsApp.`);
     }
   </script>
 </body>
