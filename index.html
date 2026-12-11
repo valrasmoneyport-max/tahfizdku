@@ -5,28 +5,43 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Monitoring Setoran Al-Qur'an</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .bg-islami-krem {
+      background-color: #f7f3ea;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(16, 185, 129, 0.06) 0%, transparent 45%),
+        radial-gradient(circle at 85% 90%, rgba(217, 119, 6, 0.05) 0%, transparent 45%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%239b8b6a' stroke-width='0.85' stroke-opacity='0.22'%3E%3Cpolygon points='48,12 58,38 84,48 58,58 48,84 38,58 12,48 38,38'/%3E%3Cpolygon points='48,22 66,30 74,48 66,66 48,74 30,66 22,48 30,30'/%3E%3Ccircle cx='48' cy='48' r='8'/%3E%3Ccircle cx='0' cy='0' r='6'/%3E%3Ccircle cx='96' cy='0' r='6'/%3E%3Ccircle cx='0' cy='96' r='6'/%3E%3Ccircle cx='96' cy='96' r='6'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: auto, auto, 96px 96px;
+    }
+
+    .kartu-krem {
+      background-color: rgba(255, 253, 249, 0.94);
+      backdrop-filter: blur(2px);
+    }
+  </style>
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans min-h-screen pb-12">
+<body class="bg-islami-krem text-stone-800 font-sans min-h-screen pb-12">
 
   <!-- ================= HALAMAN LOGIN PIN PENGAJAR ================= -->
-  <div id="halamanPin" class="fixed inset-0 bg-emerald-800 flex items-center justify-center p-4 z-50">
-    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl text-center space-y-5">
-      <div class="w-16 h-16 bg-emerald-100 text-emerald-700 rounded-full flex items-center justify-center mx-auto text-3xl">
+  <div id="halamanPin" class="fixed inset-0 bg-islami-krem flex items-center justify-center p-4 z-50">
+    <div class="kartu-krem rounded-2xl max-w-sm w-full p-6 shadow-xl border border-amber-900/15 text-center space-y-5">
+      <div class="w-16 h-16 bg-emerald-100 text-emerald-800 rounded-full flex items-center justify-center mx-auto text-3xl border border-emerald-200">
         📖
       </div>
       <div>
-        <h1 class="text-xl font-bold text-slate-800">Akses Khusus Pengajar</h1>
-        <p class="text-xs text-slate-500 mt-1">Masukkan PIN Pengajar untuk membuka data & status santri.</p>
+        <h1 class="text-xl font-bold text-stone-800">Akses Khusus Pengajar</h1>
+        <p class="text-xs text-stone-500 mt-1">Masukkan PIN Pengajar untuk membuka data & status santri.</p>
       </div>
 
       <form onsubmit="cekPin(event)" class="space-y-4">
         <div>
           <input type="password" id="inputPin" inputmode="numeric" maxlength="6" required
                  placeholder="••••"
-                 class="w-full text-center text-2xl tracking-[0.5em] font-bold py-3 px-4 border-2 border-slate-300 rounded-xl focus:outline-none focus:border-emerald-600">
+                 class="w-full text-center text-2xl tracking-[0.5em] font-bold py-3 px-4 border-2 border-amber-900/20 bg-[#fcfaf5] rounded-xl focus:outline-none focus:border-emerald-600">
           <p id="pesanErrorPin" class="text-xs text-rose-600 font-medium mt-2 hidden">❌ PIN tidak terdaftar. Silakan coba lagi.</p>
         </div>
-        <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3 rounded-xl shadow-md transition">
+        <button type="submit" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-semibold py-3 rounded-xl shadow-md transition">
           Buka Halaman Setoran
         </button>
       </form>
@@ -36,18 +51,18 @@
   <!-- ================= HALAMAN UTAMA APLIKASI ================= -->
   <div id="aplikasiUtama" class="hidden">
     <!-- Header -->
-    <header class="bg-emerald-700 text-white p-4 shadow-md">
+    <header class="bg-emerald-800 text-amber-50 p-4 shadow-md border-b border-amber-200/20">
       <div class="max-w-3xl mx-auto flex justify-between items-center gap-2">
         <div>
           <h1 class="text-lg sm:text-xl font-bold">📖 Monitoring Setoran</h1>
           <p id="tanggalHariIni" class="text-emerald-100 text-xs mt-0.5"></p>
-          <p id="infoLoginPengajar" class="text-[11px] bg-emerald-800/80 inline-block px-2 py-0.5 rounded mt-1.5 text-emerald-100"></p>
+          <p id="infoLoginPengajar" class="text-[11px] bg-emerald-950/50 inline-block px-2 py-0.5 rounded mt-1.5 text-amber-100"></p>
         </div>
         <div class="flex flex-col sm:flex-row gap-2 items-end sm:items-center">
-          <button onclick="salinRekapWA()" class="bg-emerald-600 hover:bg-emerald-500 text-xs px-3 py-2 rounded-lg font-medium border border-emerald-400 transition whitespace-nowrap">
+          <button onclick="salinRekapWA()" class="bg-emerald-600 hover:bg-emerald-500 text-xs px-3 py-2 rounded-lg font-medium border border-emerald-300/40 transition whitespace-nowrap">
             📋 Rekap WA
           </button>
-          <button onclick="keluarPin()" class="bg-emerald-900/70 hover:bg-rose-700 text-xs px-3 py-2 rounded-lg font-medium transition whitespace-nowrap">
+          <button onclick="keluarPin()" class="bg-emerald-950/60 hover:bg-rose-700 text-xs px-3 py-2 rounded-lg font-medium transition whitespace-nowrap">
             🔒 Kunci
           </button>
         </div>
@@ -57,44 +72,44 @@
     <main class="max-w-3xl mx-auto p-4 space-y-4">
 
       <!-- Filter Kelompok Halaqah / Pengajar -->
-      <div class="bg-white p-3.5 rounded-xl shadow-sm border border-slate-200 flex items-center justify-between gap-3">
-        <label for="pilihHalaqah" class="text-xs font-semibold text-slate-600 whitespace-nowrap">🕌 Kelompok Halaqah:</label>
-        <select id="pilihHalaqah" onchange="renderSantri()" class="w-full p-2 text-sm font-medium border border-slate-300 rounded-lg bg-slate-50 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+      <div class="kartu-krem p-3.5 rounded-xl shadow-sm border border-amber-900/15 flex items-center justify-between gap-3">
+        <label for="pilihHalaqah" class="text-xs font-semibold text-stone-700 whitespace-nowrap">🕌 Kelompok Halaqah:</label>
+        <select id="pilihHalaqah" onchange="renderSantri()" class="w-full p-2 text-sm font-medium border border-amber-900/20 rounded-lg bg-[#fcfaf5] focus:outline-none focus:ring-2 focus:ring-emerald-600">
           <option value="semua">Semua Halaqah</option>
         </select>
       </div>
 
       <!-- Ringkasan Statistik Hari Ini -->
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center">
-        <div class="bg-white p-3 rounded-xl shadow-sm border border-slate-200">
-          <p class="text-xs text-slate-500">verdi</p>
+        <div class="kartu-krem p-3 rounded-xl shadow-sm border border-emerald-800/15">
+          <p class="text-xs text-stone-600">verdi</p>
           <p id="statVerdi" class="text-2xl font-bold text-emerald-700">0</p>
         </div>
-        <div class="bg-rose-50 p-3 rounded-xl shadow-sm border border-rose-200">
+        <div class="bg-[#fdf2f2]/95 p-3 rounded-xl shadow-sm border border-rose-200">
           <p class="text-xs text-rose-700">vermedi</p>
           <p id="statVermedi" class="text-2xl font-bold text-rose-700">0</p>
         </div>
-        <div class="bg-amber-50 p-3 rounded-xl shadow-sm border border-amber-200">
-          <p class="text-xs text-amber-700">izin</p>
-          <p id="statIzin" class="text-2xl font-bold text-amber-700">0</p>
+        <div class="bg-[#fef9ec]/95 p-3 rounded-xl shadow-sm border border-amber-200">
+          <p class="text-xs text-amber-800">izin</p>
+          <p id="statIzin" class="text-2xl font-bold text-amber-800">0</p>
         </div>
-        <div class="bg-sky-50 p-3 rounded-xl shadow-sm border border-sky-200">
-          <p class="text-xs text-sky-700">hasta</p>
-          <p id="statHasta" class="text-2xl font-bold text-sky-700">0</p>
+        <div class="bg-[#f0f9ff]/95 p-3 rounded-xl shadow-sm border border-sky-200">
+          <p class="text-xs text-sky-800">hasta</p>
+          <p id="statHasta" class="text-2xl font-bold text-sky-800">0</p>
         </div>
       </div>
 
       <!-- Pencarian & Filter Status -->
-      <div class="bg-white p-3 rounded-xl shadow-sm border border-slate-200 space-y-3">
+      <div class="kartu-krem p-3 rounded-xl shadow-sm border border-amber-900/15 space-y-3">
         <input type="text" id="cariSantri" oninput="renderSantri()" placeholder="🔍 Cari nama santri..." 
-               class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+               class="w-full px-3 py-2 border border-amber-900/20 bg-[#fcfaf5] rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600">
         
         <div class="grid grid-cols-3 sm:grid-cols-5 gap-1.5 text-xs font-medium">
-          <button onclick="setFilter('semua')" id="btnFilter-semua" class="py-2 px-2 rounded-lg bg-emerald-600 text-white">Semua</button>
-          <button onclick="setFilter('verdi')" id="btnFilter-verdi" class="py-2 px-2 rounded-lg bg-slate-100 text-slate-600">verdi</button>
-          <button onclick="setFilter('vermedi')" id="btnFilter-vermedi" class="py-2 px-2 rounded-lg bg-slate-100 text-slate-600">vermedi</button>
-          <button onclick="setFilter('izin')" id="btnFilter-izin" class="py-2 px-2 rounded-lg bg-slate-100 text-slate-600">izin</button>
-          <button onclick="setFilter('hasta')" id="btnFilter-hasta" class="py-2 px-2 rounded-lg bg-slate-100 text-slate-600 col-span-2 sm:col-span-1">hasta</button>
+          <button onclick="setFilter('semua')" id="btnFilter-semua" class="py-2 px-2 rounded-lg bg-emerald-700 text-white">Semua</button>
+          <button onclick="setFilter('verdi')" id="btnFilter-verdi" class="py-2 px-2 rounded-lg bg-[#efe9dc] text-stone-700 hover:bg-[#e6decb]">verdi</button>
+          <button onclick="setFilter('vermedi')" id="btnFilter-vermedi" class="py-2 px-2 rounded-lg bg-[#efe9dc] text-stone-700 hover:bg-[#e6decb]">vermedi</button>
+          <button onclick="setFilter('izin')" id="btnFilter-izin" class="py-2 px-2 rounded-lg bg-[#efe9dc] text-stone-700 hover:bg-[#e6decb]">izin</button>
+          <button onclick="setFilter('hasta')" id="btnFilter-hasta" class="py-2 px-2 rounded-lg bg-[#efe9dc] text-stone-700 hover:bg-[#e6decb] col-span-2 sm:col-span-1">hasta</button>
         </div>
       </div>
 
@@ -210,8 +225,8 @@
         const btn = document.getElementById('btnFilter-' + f);
         const isColSpan = f === 'hasta' ? ' col-span-2 sm:col-span-1' : '';
         btn.className = ((f === status)
-          ? "py-2 px-2 rounded-lg bg-emerald-600 text-white"
-          : "py-2 px-2 rounded-lg bg-slate-100 text-slate-600") + isColSpan;
+          ? "py-2 px-2 rounded-lg bg-emerald-700 text-white"
+          : "py-2 px-2 rounded-lg bg-[#efe9dc] text-stone-700 hover:bg-[#e6decb]") + isColSpan;
       });
       renderSantri();
     }
@@ -224,7 +239,7 @@
 
     function badgeStatus(status) {
       if (status === 'verdi') {
-        return `<span class="text-[11px] px-2.5 py-0.5 rounded-full font-semibold bg-emerald-100 text-emerald-700">verdi</span>`;
+        return `<span class="text-[11px] px-2.5 py-0.5 rounded-full font-semibold bg-emerald-100 text-emerald-800">verdi</span>`;
       }
       if (status === 'izin') {
         return `<span class="text-[11px] px-2.5 py-0.5 rounded-full font-semibold bg-amber-100 text-amber-800">izin</span>`;
@@ -232,14 +247,14 @@
       if (status === 'hasta') {
         return `<span class="text-[11px] px-2.5 py-0.5 rounded-full font-semibold bg-sky-100 text-sky-800">hasta</span>`;
       }
-      return `<span class="text-[11px] px-2.5 py-0.5 rounded-full font-semibold bg-rose-100 text-rose-700">vermedi</span>`;
+      return `<span class="text-[11px] px-2.5 py-0.5 rounded-full font-semibold bg-rose-100 text-rose-800">vermedi</span>`;
     }
 
     function warnaBorderKiri(status) {
-      if (status === 'verdi') return 'border-l-4 border-l-emerald-500 border-slate-200';
-      if (status === 'izin') return 'border-l-4 border-l-amber-500 border-slate-200';
-      if (status === 'hasta') return 'border-l-4 border-l-sky-500 border-slate-200';
-      return 'border-l-4 border-l-rose-400 border-slate-200';
+      if (status === 'verdi') return 'border-l-4 border-l-emerald-600 border-amber-900/15';
+      if (status === 'izin') return 'border-l-4 border-l-amber-500 border-amber-900/15';
+      if (status === 'hasta') return 'border-l-4 border-l-sky-500 border-amber-900/15';
+      return 'border-l-4 border-l-rose-400 border-amber-900/15';
     }
 
     function renderSantri() {
@@ -271,29 +286,29 @@
       });
 
       if (daftarTampil.length === 0) {
-        container.innerHTML = `<div class="text-center py-8 text-sm text-slate-400 bg-white rounded-xl border border-slate-200">Tidak ada data santri pada filter ini.</div>`;
+        container.innerHTML = `<div class="text-center py-8 text-sm text-stone-500 kartu-krem rounded-xl border border-amber-900/15">Tidak ada data santri pada filter ini.</div>`;
         return;
       }
 
       daftarTampil.forEach(santri => {
         const rec = dataHariIni[santri.id] || {};
         const status = getStatusSantri(santri.id);
-        const aktifBtn = (target) => status === target ? 'ring-2 ring-offset-1 ring-slate-700 font-bold' : 'opacity-90 hover:opacity-100';
+        const aktifBtn = (target) => status === target ? 'ring-2 ring-offset-1 ring-stone-700 font-bold' : 'opacity-90 hover:opacity-100';
 
         const card = document.createElement('div');
-        card.className = `p-4 rounded-xl shadow-sm border flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 bg-white ${warnaBorderKiri(status)}`;
+        card.className = `p-4 rounded-xl shadow-sm border flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 kartu-krem ${warnaBorderKiri(status)}`;
 
         card.innerHTML = `
           <div class="space-y-1">
             <div class="flex flex-wrap items-center gap-2">
-              <h3 class="font-bold text-slate-800">${santri.nama}</h3>
+              <h3 class="font-bold text-stone-800">${santri.nama}</h3>
               ${badgeStatus(status)}
             </div>
-            <p class="text-xs text-slate-500">🕌 ${santri.halaqah}${rec.pencatat ? ` • <span class="text-slate-400">${rec.pencatat}</span>` : ''}</p>
+            <p class="text-xs text-stone-500">🕌 ${santri.halaqah}${rec.pencatat ? ` • <span class="text-stone-400">${rec.pencatat}</span>` : ''}</p>
           </div>
 
           <div class="flex flex-wrap gap-1.5 shrink-0">
-            <button onclick="setStatus(${santri.id}, 'verdi')" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs px-3 py-1.5 rounded-lg transition ${aktifBtn('verdi')}">
+            <button onclick="setStatus(${santri.id}, 'verdi')" class="bg-emerald-700 hover:bg-emerald-800 text-white text-xs px-3 py-1.5 rounded-lg transition ${aktifBtn('verdi')}">
               verdi
             </button>
             <button onclick="setStatus(${santri.id}, 'vermedi')" class="bg-rose-100 hover:bg-rose-200 text-rose-800 text-xs px-3 py-1.5 rounded-lg font-medium transition ${aktifBtn('vermedi')}">
