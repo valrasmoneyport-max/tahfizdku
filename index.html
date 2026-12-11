@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monitoring Setoran Al-Qur'an</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen pb-12">
+
+  <!-- ================= HALAMAN LOGIN PIN PENGAJAR ================= -->
+  <div id="halamanPin" class="fixed inset-0 bg-emerald-800 flex items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl text-center space-y-5">
+      <div class="w-16 h-16 bg-emerald-100 text-emerald-700 rounded-full flex items-center justify-center mx-auto text-3xl">
+        📖
+      </div>
+      <div>
+        <h1 class="text-xl font-bold text-slate-800">Akses Khusus Pengajar</h1>
+        <p class="text-xs text-slate-500 mt-1">Masukkan PIN Pengajar untuk membuka data & input setoran santri.</p>
+      </div>
+
+      <form onsubmit="cekPin(event)" class="space-y-4">
+        <div>
+          <input type="password" id="inputPin" inputmode="numeric" maxlength="6" required
+                 placeholder="••••"
+                 class="w-full text-center text-2xl tracking-[0.5em] font-bold py-3 px-4 border-2 border-slate-300 rounded-xl focus:outline-none focus:border-emerald-600">
+          <p id="pesanErrorPin" class="text-xs text-rose-600 font-medium mt-2 hidden">❌ PIN tidak terdaftar. Silakan coba lagi.</p>
+        </div>
+        <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3 rounded-xl shadow-md transition">
+          Buka Halaman Setoran
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= HALAMAN UTAMA APLIKASI ================= -->
+  <div id="aplikasiUtama" class="hidden">
+    <!-- Header -->
+    <header class="bg-emerald-700 text-white p-4 shadow-md">
+      <div class="max-w-2xl mx-auto flex justify-between items-center gap-2">
+        <div>
+          <h1 class="text-lg sm:text-xl font-bold">📖 Monitoring Setoran</h1>
+          <p id="tanggalHariIni" class="text-emerald-100 text-xs mt-0.5"></p>
+          <p id="infoLoginPengajar" class="text-[11px] bg-emerald-800/80 inline-block px-2 py-0.5 rounded mt-1.5 text-emerald-100"></p>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-2 items-end sm:items-center">
+          <button onclick="salinRekapWA()" class="bg-emerald-600 hover:bg-emerald-500 text-xs px-3 py-2 rounded-lg font-medium border border-emerald-400 transition whitespace-nowrap">
+            📋 Rekap WA
+          </button>
+          <button onclick="keluarPin()" class="bg-emerald-900/70 hover:bg-rose-700 text-xs px-3 py-2 rounded-lg font-medium transition whitespace-nowrap">
+            🔒 Kunci
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-2xl mx-auto p-4 space-y-4">
+
+      <!-- Filter Kelompok Halaqah / Pengajar -->
+      <div class="bg-white p-3.5 rounded-xl shadow-sm border border-slate-200 flex items-center justify-between gap-3">
+        <label for="pilihHalaqah" class="text-xs font-semibold text-slate-600 whitespace-nowrap">🕌 Kelompok Halaqah:</label>
+        <select id="pilihHalaqah" onchange="renderSantri()" class="w-full p-2 text-sm font-medium border border-slate-300 rounded-lg bg-slate-50 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+          <option value="semua">Semua Halaqah</option>
+        </select>
+      </div>
+
+      <!-- Ringkasan Statistik Hari Ini -->
+      <div class="grid grid-cols-3 gap-3 text-center">
+        <div class="bg-white p-3 rounded-xl shadow-sm border border-slate-200">
+          <p class="text-xs text-slate-500">Total Santri</p>
+          <p id="statTotal" class="text-2xl font-bold text-slate-800">0</p>
+        </div>
+        <div class="bg-emerald-50 p-3 rounded-xl shadow-sm border border-emerald-200">
+          <p class="text-xs text-emerald-700">Sudah Setor</p>
+          <p id="statSudah" class="text-2xl font-bold text-emerald-700">0</p>
+        </div>
+        <div class="bg-rose-50 p-3 rounded-xl shadow-sm border border-rose-200">
+          <p class="text-xs text-rose-700">Belum Setor</p>
+          <p id="statBelum" class="text-2xl font-bold text-rose-700">0</p>
+        </div>
+      </div>
+
+      <!-- Pencarian & Filter Status -->
+      <div class="bg-white p-3 rounded-xl shadow-sm border border-slate-200 space-y-3">
+        <input type="text" id="cariSantri" oninput="renderSantri()" placeholder="🔍 Cari nama santri..." 
+               class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+        
+        <div class="flex gap-2 text-xs font-medium">
+          <button onclick="setFilter('semua')" id="btnSemua" class="flex-1 py-2 rounded-lg bg-emerald-600 text-white">Semua</button>
+          <button onclick="setFilter('belum')" id="btnBelum" class="flex-1 py-2 rounded-lg bg-slate-100 text-slate-600">Belum Setor</button>
+          <button onclick="setFilter('sudah')" id="btnSudah" class="flex-1 py-2 rounded-lg bg-slate-100 text-slate-600">Sudah Setor</button>
+        </div>
+      </div>
+
+      <!-- Daftar Santri -->
+      <div id="daftarSantri" class="space-y-3"></div>
+
+    </main>
+  </div>
+
+  <!-- ================= MODAL INPUT SETORAN ================= -->
+  <div id="modalSetoran" class="fixed inset-0 bg-black/50 hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-xl space-y-4">
+      <div class="flex justify-between items-center border-b pb-3">
+        <h2 class="font-bold text-lg text-slate-800">Catat Setoran: <span id="namaSantriModal" class="text-emerald-700"></span></h2>
+        <button onclick="tutupModal()" class="text-slate-400 hover:text-slate-600 text-xl">&times;</button>
+      </div>
+
+      <form id="formSetoran" onsubmit="simpanSetoran(event)" class="space-y-3 text-sm">
+        <input type="hidden" id="idSantriInput">
+        
+        <div>
+          <label class="block font-medium text-slate-700 mb-1">Jenis Setoran</label>
+          <select id="jenisSetoran" class="w-full p-2.5 border border-slate-300 rounded-lg bg-white">
+            <option value="Ziyadah">Ziyadah (Hafalan Baru)</option>
+            <option value="Murajaah">Murajaah (Mengulang)</option>
+            <option value="Tilawah">Tilawah / Bin-Nadzar</option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-medium text-slate-700 mb-1">Surah / Juz</label>
+            <input type="text" id="surahInput" required placeholder="Misal: Al-Mulk" class="w-full p-2.5 border border-slate-300 rounded-lg">
+          </div>
+          <div>
+            <label class="block font-medium text-slate-700 mb-1">Ayat / Halaman</label>
+            <input type="text" id="ayatInput" required placeholder="Misal: 1 - 15" class="w-full p-2.5 border border-slate-300 rounded-lg">
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-medium text-slate-700 mb-1">Penilaian / Catatan Pengajar</label>
+          <select id="nilaiInput" class="w-full p-2.5 border border-slate-300 rounded-lg bg-white">
+            <option value="Lancar (Mumtaz)">Lancar (Mumtaz)</option>
+            <option value="Cukup Lancar (Jayyid)">Cukup Lancar (Jayyid)</option>
+            <option value="Perlu Diulang">Perlu Diulang Besok</option>
+          </select>
+        </div>
+
+        <div class="pt-2 flex gap-2">
+          <button type="button" onclick="tutupModal()" class="flex-1 py-2.5 bg-slate-100 text-slate-700 rounded-lg font-medium">Batal</button>
+          <button type="submit" class="flex-1 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg font-medium">Simpan Setoran</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // ================= 1. PENGATURAN PIN PENGAJAR =================
+    // Ubah PIN di bawah ini sesuai kebutuhan grup/pengajar
+    const DAFTAR_PIN = {
+      "1234": { nama: "Admin / Koordinator", defaultHalaqah: "semua" },
+      "1111": { nama: "Ustadz Ridwan", defaultHalaqah: "Halaqah Ustadz Ridwan" },
+      "2222": { nama: "Ustadz Haris", defaultHalaqah: "Halaqah Ustadz Haris" },
+      "3333": { nama: "Ustadzah Aisyah", defaultHalaqah: "Halaqah Ustadzah Aisyah" }
+    };
+
+    // ================= 2. DATA SANTRI =================
+    const defaultSantri = [
+      { id: 1, nama: "Ahmad Fauzan", halaqah: "Halaqah Ustadz Ridwan", terakhir: "QS. Al-Mulk: 1-10" },
+      { id: 2, nama: "Muhammad Zaidan", halaqah: "Halaqah Ustadz Ridwan", terakhir: "QS. Al-Qalam: 1-15" },
+      { id: 3, nama: "Mu'adz bin Jabal", halaqah: "Halaqah Ustadz Ridwan", terakhir: "QS. An-Naba: 1-40" },
+      { id: 4, nama: "Salman Al-Farisi", halaqah: "Halaqah Ustadz Haris", terakhir: "QS. Yasin: 1-20" },
+      { id: 5, nama: "Bilal Ramadhan", halaqah: "Halaqah Ustadz Haris", terakhir: "QS. Ar-Rahman: 1-30" },
+      { id: 6, nama: "Fatimah Az-Zahra", halaqah: "Halaqah Ustadzah Aisyah", terakhir: "QS. Al-Waqi'ah: 1-25" },
+      { id: 7, nama: "Khadijah Humaira", halaqah: "Halaqah Ustadzah Aisyah", terakhir: "QS. Al-Kahfi: 1-15" }
+    ];
+
+    const keyTanggal = new Date().toISOString().split('T')[0];
+    let dataSetoranHariIni = JSON.parse(localStorage.getItem('setoran_' + keyTanggal)) || {};
+    let filterAktif = 'semua';
+    let pengajarAktif = null;
+
+    // Tampilkan Tanggal Hari Ini
+    const opsiTanggal = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+    document.getElementById('tanggalHariIni').innerText = new Date().toLocaleDateString('id-ID', opsiTanggal);
+
+    // Isi Pilihan Dropdown Halaqah Secara Otomatis
+    function muatDaftarHalaqah() {
+      const selectHalaqah = document.getElementById('pilihHalaqah');
+      const daftarUnik = [...new Set(defaultSantri.map(s => s.halaqah))];
+      selectHalaqah.innerHTML = '<option value="semua">Semua Halaqah</option>';
+      daftarUnik.forEach(h => {
+        const opt = document.createElement('option');
+        opt.value = h;
+        opt.innerText = h;
+        selectHalaqah.appendChild(opt);
+      });
+    }
+
+    // ================= 3. LOGIKA LOGIN PIN =================
+    function cekPin(e) {
+      e.preventDefault();
+      const pin = document.getElementById('inputPin').value.trim();
+      const akun = DAFTAR_PIN[pin];
+
+      if (akun) {
+        sessionStorage.setItem('sesiPengajar', JSON.stringify(akun));
+        document.getElementById('inputPin').value = '';
+        document.getElementById('pesanErrorPin').classList.add('hidden');
+        masukAplikasi(akun);
+      } else {
+        document.getElementById('pesanErrorPin').classList.remove('hidden');
+        document.getElementById('inputPin').select();
+      }
+    }
+
+    function masukAplikasi(akun) {
+      pengajarAktif = akun;
+      document.getElementById('halamanPin').classList.add('hidden');
+      document.getElementById('aplikasiUtama').classList.remove('hidden');
+      document.getElementById('infoLoginPengajar').innerText = `👤 Masuk sebagai: ${akun.nama}`;
+      
+      muatDaftarHalaqah();
+      document.getElementById('pilihHalaqah').value = akun.defaultHalaqah;
+      renderSantri();
+    }
+
+    function keluarPin() {
+      sessionStorage.removeItem('sesiPengajar');
+      pengajarAktif = null;
+      document.getElementById('aplikasiUtama').classList.add('hidden');
+      document.getElementById('halamanPin').classList.remove('hidden');
+    }
+
+    // Cek apakah pengajar masih dalam sesi login saat halaman di-refresh
+    const sesiTersimpan = sessionStorage.getItem('sesiPengajar');
+    if (sesiTersimpan) {
+      masukAplikasi(JSON.parse(sesiTersimpan));
+    }
+
+    // ================= 4. LOGIKA FILTER & TAMPILAN SANTRI =================
+    function setFilter(status) {
+      filterAktif = status;
+      ['semua', 'belum', 'sudah'].forEach(f => {
+        const btn = document.getElementById('btn' + f.charAt(0).toUpperCase() + f.slice(1));
+        btn.className = (f === status) 
+          ? "flex-1 py-2 rounded-lg bg-emerald-600 text-white" 
+          : "flex-1 py-2 rounded-lg bg-slate-100 text-slate-600";
+      });
+      renderSantri();
+    }
+
+    function getSantriSesuaiHalaqah() {
+      const halaqahDipilih = document.getElementById('pilihHalaqah').value;
+      if (halaqahDipilih === 'semua') return defaultSantri;
+      return defaultSantri.filter(s => s.halaqah === halaqahDipilih);
+    }
+
+    function renderSantri() {
+      const keyword = document.getElementById('cariSantri').value.toLowerCase();
+      const container = document.getElementById('daftarSantri');
+      container.innerHTML = '';
+
+      const santriHalaqah = getSantriSesuaiHalaqah();
+
+      // Hitung Statistik Sesuai Kelompok Halaqah yang Dipilih
+      let jmlSudah = 0;
+      santriHalaqah.forEach(s => { if (dataSetoranHariIni[s.id]) jmlSudah++; });
+
+      document.getElementById('statTotal').innerText = santriHalaqah.length;
+      document.getElementById('statSudah').innerText = jmlSudah;
+      document.getElementById('statBelum').innerText = santriHalaqah.length - jmlSudah;
+
+      // Filter Nama & Status Setoran
+      const daftarTampil = santriHalaqah.filter(santri => {
+        const sudahSetor = !!dataSetoranHariIni[santri.id];
+        if (!santri.nama.toLowerCase().includes(keyword)) return false;
+        if (filterAktif === 'sudah' && !sudahSetor) return false;
+        if (filterAktif === 'belum' && sudahSetor) return false;
+        return true;
+      });
+
+      if (daftarTampil.length === 0) {
+        container.innerHTML = `<div class="text-center py-8 text-sm text-slate-400 bg-white rounded-xl border border-slate-200">Tidak ada data santri pada filter ini.</div>`;
+        return;
+      }
+
+      daftarTampil.forEach(santri => {
+        const setoran = dataSetoranHariIni[santri.id];
+        const sudahSetor = !!setoran;
+
+        const card = document.createElement('div');
+        card.className = `p-4 rounded-xl shadow-sm border flex justify-between items-center gap-3 bg-white ${sudahSetor ? 'border-l-4 border-l-emerald-500 border-slate-200' : 'border-l-4 border-l-rose-400 border-slate-200'}`;
+        
+        card.innerHTML = `
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <h3 class="font-bold text-slate-800">${santri.nama}</h3>
+              <span class="text-[11px] px-2 py-0.5 rounded-full font-medium ${sudahSetor ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">
+                ${sudahSetor ? '✅ Sudah Setor' : '⏳ Belum Setor'}
+              </span>
+            </div>
+            <p class="text-xs text-slate-500">🕌 ${santri.halaqah}</p>
+            ${sudahSetor 
+              ? `<p class="text-xs text-emerald-700 font-medium mt-1">📖 [${setoran.jenis}] ${setoran.surah}: ${setoran.ayat} • ${setoran.nilai} <span class="text-slate-400 font-normal">(${setoran.pencatat})</span></p>`
+              : `<p class="text-xs text-slate-400">Setoran terakhir: ${santri.terakhir}</p>`
+            }
+          </div>
+          <div>
+            ${sudahSetor
+              ? `<button onclick="batalSetor(${santri.id})" class="text-xs text-slate-400 hover:text-rose-600 underline px-2 py-1">Reset</button>`
+              : `<button onclick="bukaModal(${santri.id})" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-medium px-3.5 py-2 rounded-lg shadow-sm transition whitespace-nowrap">+ Catat</button>`
+            }
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    // ================= 5. INPUT & SIMPAN SETORAN =================
+    function bukaModal(id) {
+      const santri = defaultSantri.find(s => s.id === id);
+      if (!santri) return;
+      document.getElementById('idSantriInput').value = santri.id;
+      document.getElementById('namaSantriModal').innerText = santri.nama;
+      document.getElementById('formSetoran').reset();
+      document.getElementById('modalSetoran').classList.remove('hidden');
+      document.getElementById('modalSetoran').classList.add('flex');
+    }
+
+    function tutupModal() {
+      document.getElementById('modalSetoran').classList.add('hidden');
+      document.getElementById('modalSetoran').classList.remove('flex');
+    }
+
+    function simpanSetoran(e) {
+      e.preventDefault();
+      const id = document.getElementById('idSantriInput').value;
+      dataSetoranHariIni[id] = {
+        jenis: document.getElementById('jenisSetoran').value,
+        surah: document.getElementById('surahInput').value,
+        ayat: document.getElementById('ayatInput').value,
+        nilai: document.getElementById('nilaiInput').value,
+        pencatat: pengajarAktif ? pengajarAktif.nama : 'Pengajar'
+      };
+      localStorage.setItem('setoran_' + keyTanggal, JSON.stringify(dataSetoranHariIni));
+      tutupModal();
+      renderSantri();
+    }
+
+    function batalSetor(id) {
+      if (!confirm("Batalkan catatan setoran santri ini untuk hari ini?")) return;
+      delete dataSetoranHariIni[id];
+      localStorage.setItem('setoran_' + keyTanggal, JSON.stringify(dataSetoranHariIni));
+      renderSantri();
+    }
+
+    // ================= 6. SALIN REKAP WHATSAPP =================
+    function salinRekapWA() {
+      const tgl = document.getElementById('tanggalHariIni').innerText;
+      const halaqahDipilih = document.getElementById('pilihHalaqah').value;
+      const labelHalaqah = halaqahDipilih === 'semua' ? 'Semua Halaqah' : halaqahDipilih;
+      const daftarRekap = getSantriSesuaiHalaqah();
+
+      let teks = `*REKAP SETORAN AL-QUR'AN*\n🕌 *${labelHalaqah}*\n📅 ${tgl}\n\n*✅ SUDAH SETOR:*\n`;
+      let adaSudah = false, adaBelum = false;
+
+      daftarRekap.forEach((s) => {
+        const st = dataSetoranHariIni[s.id];
+        if (st) {
+          adaSudah = true;
+          teks += `- ${s.nama} (${st.surah}: ${st.ayat} - ${st.nilai})\n`;
+        }
+      });
+      if (!adaSudah) teks += `-(Belum ada)-\n`;
+
+      teks += `\n*⏳ BELUM SETOR:*\n`;
+      daftarRekap.forEach((s) => {
+        if (!dataSetoranHariIni[s.id]) {
+          adaBelum = true;
+          teks += `- ${s.nama}\n`;
+        }
+      });
+      if (!adaBelum) teks += `-(Alhamdulillah nihil, semua sudah setor!)-\n`;
+
+      navigator.clipboard.writeText(teks);
+      alert(`Rekap untuk "${labelHalaqah}" berhasil disalin! Siap ditempel ke WhatsApp.`);
+    }
+  </script>
+</body>
+</html>
