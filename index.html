@@ -418,31 +418,31 @@
   <script>
     const DAFTAR_PIN = {
       "1234": { nama: "Koordinator", defaultGrup: null },
-      "1111": { nama: "Ustadz Ridwan", defaultGrup: "grup-ridwan" },
-      "2222": { nama: "Ustadz Haris", defaultGrup: "grup-haris" },
-      "3333": { nama: "Ustadzah Aisyah", defaultGrup: "grup-aisyah" },
-      "4444": { nama: "Ustadz Faruq", defaultGrup: "grup-faruq" }
+      "1111": { nama: "Imam", defaultGrup: "grup-imam" },
+      "2222": { nama: "Mikail", defaultGrup: "grup-mikail" },
+      "3333": { nama: "Supriyadi", defaultGrup: "grup-supriyadi" },
+      "4444": { nama: "Razan", defaultGrup: "grup-razan" }
     };
 
     const DAFTAR_GRUP = [
-      { id: "grup-ridwan", nama: "Halaqah Ridwan", pengajar: "Ustadz Ridwan", ikon: "🪷" },
-      { id: "grup-haris", nama: "Halaqah Haris", pengajar: "Ustadz Haris", ikon: "🌹" },
-      { id: "grup-aisyah", nama: "Halaqah Aisyah", pengajar: "Ustadzah Aisyah", ikon: "🌷" },
-      { id: "grup-faruq", nama: "Halaqah Faruq", pengajar: "Ustadz Faruq", ikon: "🌺" }
+      { id: "grup-imam", nama: "imam he", pengajar: "Imam", ikon: "🪷" },
+      { id: "grup-mikail", nama: "mikail he", pengajar: "Mikail", ikon: "🌹" },
+      { id: "grup-supriyadi", nama: "supriyadi he", pengajar: "Supriyadi", ikon: "🌷" },
+      { id: "grup-razan", nama: "razan he", pengajar: "Razan", ikon: "🌺" }
     ];
 
     const defaultSantri = [
-      { id: 1, nama: "Ahmad Fauzan", grupId: "grup-ridwan" },
-      { id: 2, nama: "Muhammad Zaidan", grupId: "grup-ridwan" },
-      { id: 3, nama: "Mu'adz bin Jabal", grupId: "grup-ridwan" },
-      { id: 4, nama: "Salman Al-Farisi", grupId: "grup-haris" },
-      { id: 5, nama: "Bilal Ramadhan", grupId: "grup-haris" },
-      { id: 6, nama: "Abdullah Azzam", grupId: "grup-haris" },
-      { id: 7, nama: "Fatimah Az-Zahra", grupId: "grup-aisyah" },
-      { id: 8, nama: "Khadijah Humaira", grupId: "grup-aisyah" },
-      { id: 9, nama: "Maryam Salsabila", grupId: "grup-aisyah" },
-      { id: 10, nama: "Umar Al-Khattab", grupId: "grup-faruq" },
-      { id: 11, nama: "Zaid bin Tsabit", grupId: "grup-faruq" }
+      { id: 1, nama: "Ahmad Fauzan", grupId: "grup-imam" },
+      { id: 2, nama: "Muhammad Zaidan", grupId: "grup-imam" },
+      { id: 3, nama: "Mu'adz bin Jabal", grupId: "grup-imam" },
+      { id: 4, nama: "Salman Al-Farisi", grupId: "grup-mikail" },
+      { id: 5, nama: "Bilal Ramadhan", grupId: "grup-mikail" },
+      { id: 6, nama: "Abdullah Azzam", grupId: "grup-mikail" },
+      { id: 7, nama: "Fatimah Az-Zahra", grupId: "grup-supriyadi" },
+      { id: 8, nama: "Khadijah Humaira", grupId: "grup-supriyadi" },
+      { id: 9, nama: "Maryam Salsabila", grupId: "grup-supriyadi" },
+      { id: 10, nama: "Umar Al-Khattab", grupId: "grup-razan" },
+      { id: 11, nama: "Zaid bin Tsabit", grupId: "grup-razan" }
     ];
 
     const tanggalHariIniISO = new Date().toISOString().split('T')[0];
@@ -662,7 +662,7 @@
 
       belumSetor.forEach(s => {
         const grupObj = DAFTAR_GRUP.find(g => g.id === s.grupId);
-        const namaGrupSingkat = grupObj ? grupObj.nama.replace(/^Halaqah\s+/i, '') : '';
+        const namaGrupSingkat = grupObj ? grupObj.nama : '';
         const chip = document.createElement('button');
         chip.type = 'button';
         chip.onclick = () => bukaDaftarSantri(s.grupId);
