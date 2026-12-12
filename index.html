@@ -17,6 +17,7 @@
 
     .kartu-krem {
       background-color: rgba(255, 253, 249, 0.96);
+      -webkit-backdrop-filter: blur(2px);
       backdrop-filter: blur(2px);
     }
 
@@ -39,8 +40,8 @@
     }
 
     @keyframes nyalaLampuFanus {
-      0%, 100% { opacity: 0.78; transform: scale(0.97); }
-      50% { opacity: 1; transform: scale(1.04); }
+      0%, 100% { opacity: 0.78; }
+      50% { opacity: 1; }
     }
 
     .lentera-kiri {
@@ -54,8 +55,6 @@
     }
 
     .cahaya-fanus {
-      transform-box: fill-box;
-      transform-origin: center;
       animation: nyalaLampuFanus 2.6s ease-in-out infinite;
     }
   </style>
@@ -65,7 +64,7 @@
   <!-- ================= POP-UP TENGAH SAAT SIMPAN ================= -->
   <div id="modalAllahRaziOlsun"
        onclick="tutupModalSimpan()"
-       class="fixed inset-0 bg-black/55 backdrop-blur-[1px] hidden items-center justify-center p-4 z-50">
+       class="fixed inset-0 bg-black/55 hidden items-center justify-center p-4 z-50">
     <div onclick="event.stopPropagation()"
          class="bg-[#fffdf9] border-2 border-amber-700/55 rounded-2xl max-w-sm w-full px-6 py-7 shadow-2xl text-center space-y-3">
       <div class="flex items-center justify-center gap-3 text-xl sm:text-2xl leading-none">
@@ -161,10 +160,10 @@
         <div class="flex justify-between items-start gap-2">
           <div id="infoLoginPengajar" class="text-[11px] bg-black/25 border border-white/15 px-2.5 py-1 rounded-full text-amber-100"></div>
           <div class="flex gap-2">
-            <button onclick="bagikanKeWhatsApp()" class="bg-emerald-700/90 hover:bg-emerald-600 text-xs px-3 py-1.5 rounded-lg font-medium border border-emerald-300/30 transition whitespace-nowrap">
+            <a href="#bagianBawahWA" onclick="siapkanLinkWA()" class="bg-emerald-700/90 hover:bg-emerald-600 text-xs px-3 py-1.5 rounded-lg font-medium border border-emerald-300/30 transition whitespace-nowrap">
               💬 WhatsApp
-            </button>
-            <button onclick="keluarPin()" class="bg-black/30 hover:bg-rose-700 text-xs px-3 py-1.5 rounded-lg font-medium border border-white/15 transition whitespace-nowrap">
+            </a>
+            <button type="button" onclick="keluarPin()" class="bg-black/30 hover:bg-rose-700 text-xs px-3 py-1.5 rounded-lg font-medium border border-white/15 transition whitespace-nowrap">
               🔒 Kunci
             </button>
           </div>
@@ -313,10 +312,10 @@
             </h2>
           </div>
           <div class="flex gap-2">
-            <button onclick="bukaDaftarSantri('semua')" class="text-xs font-semibold px-3 py-2 rounded-lg border border-amber-800/30 bg-[#fcfaf5] hover:bg-amber-50 text-stone-700 transition">
+            <button type="button" onclick="bukaDaftarSantri('semua')" class="text-xs font-semibold px-3 py-2 rounded-lg border border-amber-800/30 bg-[#fcfaf5] hover:bg-amber-50 text-stone-700 transition">
               Semua Santri
             </button>
-            <button onclick="kembaliKeBeranda()" class="text-xs font-semibold px-3 py-2 rounded-lg border border-amber-800/35 bg-[#fffdf9] hover:bg-amber-50 text-stone-800 transition">
+            <button type="button" onclick="kembaliKeBeranda()" class="text-xs font-semibold px-3 py-2 rounded-lg border border-amber-800/35 bg-[#fffdf9] hover:bg-amber-50 text-stone-800 transition">
               ← Beranda
             </button>
           </div>
@@ -334,7 +333,7 @@
             <span id="ikonGrupAktif" class="text-xl">🪷</span>
             <h2 id="judulGrupAktif" class="text-xl sm:text-2xl font-bold text-stone-900"></h2>
           </div>
-          <button onclick="bukaMenuGunlukDers()" class="text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-lg border border-amber-800/35 bg-[#fffdf9] hover:bg-amber-50 text-stone-800 transition">
+          <button type="button" onclick="bukaMenuGunlukDers()" class="text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-lg border border-amber-800/35 bg-[#fffdf9] hover:bg-amber-50 text-stone-800 transition">
             ← Grup
           </button>
         </div>
@@ -350,7 +349,7 @@
             <span id="labelPengajarGrup" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-[#f3ead8] text-stone-700 border border-amber-900/15">
               👤 Pengajar: -
             </span>
-            <button onclick="resetTanggalIni()" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-300 transition">
+            <button type="button" onclick="resetTanggalIni()" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-300 transition">
               🗑️ Reset Hari
             </button>
           </div>
@@ -376,11 +375,11 @@
                  class="sm:w-64 px-3 py-2 bg-[#fcfaf5] border border-amber-900/20 rounded-lg text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-700">
 
           <div class="flex flex-wrap gap-1.5 text-xs font-medium">
-            <button onclick="setFilter('semua')" id="btnFilter-semua" class="px-2.5 py-1.5 rounded-lg bg-emerald-700 text-white">Semua (<span id="statSemua">0</span>)</button>
-            <button onclick="setFilter('verdi')" id="btnFilter-verdi" class="px-2.5 py-1.5 rounded-lg bg-[#efe9dc] text-stone-700">verdi (<span id="statVerdi">0</span>)</button>
-            <button onclick="setFilter('vermedi')" id="btnFilter-vermedi" class="px-2.5 py-1.5 rounded-lg bg-[#efe9dc] text-stone-700">vermedi (<span id="statVermedi">0</span>)</button>
-            <button onclick="setFilter('izin')" id="btnFilter-izin" class="px-2.5 py-1.5 rounded-lg bg-[#efe9dc] text-stone-700">izin (<span id="statIzin">0</span>)</button>
-            <button onclick="setFilter('hasta')" id="btnFilter-hasta" class="px-2.5 py-1.5 rounded-lg bg-[#efe9dc] text-stone-700">hasta (<span id="statHasta">0</span>)</button>
+            <button type="button" onclick="setFilter('semua')" id="btnFilter-semua" class="px-2.5 py-1.5 rounded-lg bg-emerald-700 text-white">Semua (<span id="statSemua">0</span>)</button>
+            <button type="button" onclick="setFilter('verdi')" id="btnFilter-verdi" class="px-2.5 py-1.5 rounded-lg bg-[#efe9dc] text-stone-700">verdi (<span id="statVerdi">0</span>)</button>
+            <button type="button" onclick="setFilter('vermedi')" id="btnFilter-vermedi" class="px-2.5 py-1.5 rounded-lg bg-[#efe9dc] text-stone-700">vermedi (<span id="statVermedi">0</span>)</button>
+            <button type="button" onclick="setFilter('izin')" id="btnFilter-izin" class="px-2.5 py-1.5 rounded-lg bg-[#efe9dc] text-stone-700">izin (<span id="statIzin">0</span>)</button>
+            <button type="button" onclick="setFilter('hasta')" id="btnFilter-hasta" class="px-2.5 py-1.5 rounded-lg bg-[#efe9dc] text-stone-700">hasta (<span id="statHasta">0</span>)</button>
           </div>
         </div>
 
@@ -388,17 +387,17 @@
         <div id="daftarSantri" class="space-y-3.5"></div>
 
         <!-- Tombol Simpan & Bagikan ke WhatsApp di Bagian Bawah -->
-        <div class="pt-4 border-t border-dashed border-amber-900/20 flex flex-col sm:flex-row gap-3">
+        <div id="bagianBawahWA" class="pt-4 border-t border-dashed border-amber-900/20 flex flex-col sm:flex-row gap-3">
           <button type="button" onclick="simpanDataGrup()"
                   class="flex-1 py-3 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-sm shadow-sm flex items-center justify-center gap-2 transition">
             <span>💾</span>
             <span>Simpan</span>
           </button>
-          <button type="button" onclick="bagikanKeWhatsApp()"
-                  class="flex-1 py-3 px-4 rounded-xl bg-[#1f8a4c] hover:bg-[#18703d] text-white font-semibold text-sm shadow-sm flex items-center justify-center gap-2 transition">
+          <a id="linkBagikanWA" href="https://wa.me/" target="_blank" rel="noopener noreferrer" onclick="siapkanLinkWA()"
+             class="flex-1 py-3 px-4 rounded-xl bg-[#1f8a4c] hover:bg-[#18703d] text-white font-semibold text-sm shadow-sm flex items-center justify-center gap-2 transition">
             <span>💬</span>
             <span>Bagikan ke WhatsApp</span>
-          </button>
+          </a>
         </div>
 
         <!-- Kotak Pratinjau WhatsApp di Bagian Bawah -->
@@ -445,6 +444,30 @@
       { id: 11, nama: "Zaid bin Tsabit", grupId: "grup-razan" }
     ];
 
+    const memoriCadangan = {};
+
+    function bacaStorage(storageObj, key) {
+      try {
+        return storageObj.getItem(key);
+      } catch (e) {
+        return memoriCadangan[key] || null;
+      }
+    }
+
+    function tulisStorage(storageObj, key, val) {
+      memoriCadangan[key] = val;
+      try {
+        storageObj.setItem(key, val);
+      } catch (e) {}
+    }
+
+    function hapusStorage(storageObj, key) {
+      delete memoriCadangan[key];
+      try {
+        storageObj.removeItem(key);
+      } catch (e) {}
+    }
+
     const tanggalHariIniISO = new Date().toISOString().split('T')[0];
     let tanggalAktifISO = tanggalHariIniISO;
     let dataHariIni = muatDataTanggal(tanggalAktifISO);
@@ -475,20 +498,28 @@
     }
 
     function muatDataTanggal(tgl) {
-      return JSON.parse(localStorage.getItem('status_santri_' + tgl)) || {};
+      try {
+        return JSON.parse(bacaStorage(localStorage, 'status_santri_' + tgl)) || {};
+      } catch (e) {
+        return {};
+      }
     }
 
     function simpanDataTanggal() {
-      localStorage.setItem('status_santri_' + tanggalAktifISO, JSON.stringify(dataHariIni));
+      tulisStorage(localStorage, 'status_santri_' + tanggalAktifISO, JSON.stringify(dataHariIni));
       perbaruiLabelSinkron();
     }
 
     function muatCatatanTanggal(tgl) {
-      return JSON.parse(localStorage.getItem('catatan_grup_' + tgl)) || {};
+      try {
+        return JSON.parse(bacaStorage(localStorage, 'catatan_grup_' + tgl)) || {};
+      } catch (e) {
+        return {};
+      }
     }
 
     function simpanCatatanTanggal() {
-      localStorage.setItem('catatan_grup_' + tanggalAktifISO, JSON.stringify(catatanHariIni));
+      tulisStorage(localStorage, 'catatan_grup_' + tanggalAktifISO, JSON.stringify(catatanHariIni));
     }
 
     function tampilkanModalSimpan() {
@@ -562,7 +593,7 @@
       const akun = DAFTAR_PIN[pin];
 
       if (akun) {
-        sessionStorage.setItem('sesiPengajar', JSON.stringify(akun));
+        tulisStorage(sessionStorage, 'sesiPengajar', JSON.stringify(akun));
         document.getElementById('inputPin').value = '';
         document.getElementById('pesanErrorPin').classList.add('hidden');
         masukAplikasi(akun);
@@ -582,15 +613,17 @@
     }
 
     function keluarPin() {
-      sessionStorage.removeItem('sesiPengajar');
+      hapusStorage(sessionStorage, 'sesiPengajar');
       pengajarAktif = null;
       document.getElementById('aplikasiUtama').classList.add('hidden');
       document.getElementById('halamanPin').classList.remove('hidden');
     }
 
-    const sesiTersimpan = sessionStorage.getItem('sesiPengajar');
+    const sesiTersimpan = bacaStorage(sessionStorage, 'sesiPengajar');
     if (sesiTersimpan) {
-      masukAplikasi(JSON.parse(sesiTersimpan));
+      try {
+        masukAplikasi(JSON.parse(sesiTersimpan));
+      } catch (e) {}
     }
 
     function kembaliKeBeranda() {
@@ -666,7 +699,7 @@
         const chip = document.createElement('button');
         chip.type = 'button';
         chip.onclick = () => bukaDaftarSantri(s.grupId);
-        chip.className = "px-3 py-1.5 rounded-lg bg-[#fffdf9] hover:bg-rose-50/70 border border-rose-300/80 text-xs font-medium text-stone-800 flex items-center gap-1.5 transition shadow-2xs";
+        chip.className = "px-3 py-1.5 rounded-lg bg-[#fffdf9] hover:bg-rose-50/70 border border-rose-300/80 text-xs font-medium text-stone-800 flex items-center gap-1.5 transition";
         chip.innerHTML = `
           <span class="text-rose-600 font-bold">✕</span>
           <span>${s.nama}</span>
@@ -770,9 +803,14 @@
     }
 
     function perbaruiPratinjauWA() {
+      const teks = buatTeksRekapWA().trim();
       const el = document.getElementById('pratinjauWA');
       if (el) {
-        el.textContent = buatTeksRekapWA().trim();
+        el.textContent = teks;
+      }
+      const linkWA = document.getElementById('linkBagikanWA');
+      if (linkWA) {
+        linkWA.href = `https://wa.me/?text=${encodeURIComponent(teks)}`;
       }
     }
 
@@ -845,19 +883,19 @@
           </div>
 
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs sm:text-sm">
-            <button onclick="setStatus(${santri.id}, 'verdi')" class="py-2.5 px-3 rounded-xl transition flex items-center justify-center gap-1.5 ${kelasVerdi}">
+            <button type="button" onclick="setStatus(${santri.id}, 'verdi')" class="py-2.5 px-3 rounded-xl transition flex items-center justify-center gap-1.5 ${kelasVerdi}">
               <span>✅</span>
               <span>verdi</span>
             </button>
-            <button onclick="setStatus(${santri.id}, 'vermedi')" class="py-2.5 px-3 rounded-xl transition flex items-center justify-center gap-1.5 ${kelasVermedi}">
+            <button type="button" onclick="setStatus(${santri.id}, 'vermedi')" class="py-2.5 px-3 rounded-xl transition flex items-center justify-center gap-1.5 ${kelasVermedi}">
               <span>❌</span>
               <span>vermedi</span>
             </button>
-            <button onclick="setStatus(${santri.id}, 'izin')" class="py-2.5 px-3 rounded-xl transition flex items-center justify-center gap-1.5 ${kelasIzin}">
+            <button type="button" onclick="setStatus(${santri.id}, 'izin')" class="py-2.5 px-3 rounded-xl transition flex items-center justify-center gap-1.5 ${kelasIzin}">
               <span>📌</span>
               <span>izin</span>
             </button>
-            <button onclick="setStatus(${santri.id}, 'hasta')" class="py-2.5 px-3 rounded-xl transition flex items-center justify-center gap-1.5 ${kelasHasta}">
+            <button type="button" onclick="setStatus(${santri.id}, 'hasta')" class="py-2.5 px-3 rounded-xl transition flex items-center justify-center gap-1.5 ${kelasHasta}">
               <span>🤒</span>
               <span>hasta</span>
             </button>
@@ -904,15 +942,17 @@
       return teks;
     }
 
-    function bagikanKeWhatsApp() {
+    function siapkanLinkWA() {
       simpanDataTanggal();
       perbaruiPratinjauWA();
       const teks = buatTeksRekapWA();
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(teks).catch(() => {});
       }
-      const urlWA = `https://wa.me/?text=${encodeURIComponent(teks)}`;
-      window.open(urlWA, '_blank', 'noopener,noreferrer');
+      const linkWA = document.getElementById('linkBagikanWA');
+      if (linkWA) {
+        linkWA.href = `https://wa.me/?text=${encodeURIComponent(teks)}`;
+      }
     }
   </script>
 </body>
